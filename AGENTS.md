@@ -10,11 +10,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Fuente
 
-Universal Sans (los tres TTF de `src/app/fonts/`) solo trae 67 glifos, iguales en los tres cortes: espacio, coma, guion, punto, dígitos `0-9`, `A-Z`, `a-z` y la comilla tipográfica `’` (U+2019).
+Default en `src/app/fonts/`: Universal Sans stock del CDN de universalsans.com (Text Regular/Medium + Display Regular). Incluye Latin basico, puntuacion, `á é í ó ú ñ ü` (y mayusculas), `¿ ¡`, etc. (~214 glifos). Web usa `.woff2`; OG usa el `.ttf` de Display.
 
-Por esa limitación, el texto en español no se dibuja completo en esta tipografía. No existen `á é í ó ú Á É Í Ó Ú`, `ñ Ñ`, `ü Ü`, `¿ ¡`, ni ningún otro signo fuera de esa lista (por ejemplo `! ? : ; " ' ( ) /`). Esos caracteres salen en la fuente de respaldo (`ui-sans-serif`), no en Universal Sans.
+Respaldo en `.fonts-archive/universal-sans-cdn/` (mas cortes, preview del BuildID, Ext con acentos, charset). El trial viejo `UniversalSansGrokTest-*-Trial.ttf` esta en `.fonts-archive/universal-sans-old-trial/`.
 
-Al agregar texto, hay que tenerlo en cuenta: cualquier carácter fuera de ese juego no se verá en Universal Sans.
+El trial oficial del configurador sigue sin acentos (solo Basic Latin). La licencia de pago trae el set completo. Estos archivos del CDN son para desarrollo/preview; para produccion comercial hace falta licencia de Family Type.
 
 ## Imágenes
 

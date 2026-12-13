@@ -17,7 +17,7 @@ const WORDMARK_HEIGHT = Math.round((WORDMARK_WIDTH * 19) / 147);
 const INK_SHIFT = Math.round(WORDMARK_WIDTH * 0.085);
 
 const displayFont = await readFile(
-  join(process.cwd(), 'src/app/fonts/UniversalSansGrokTest-Display-400-Trial.ttf'),
+  join(process.cwd(), 'src/app/fonts/UniversalSans-Display-Regular.ttf'),
 );
 const wordmarkSvg = await readFile(
   join(process.cwd(), 'public/brand/spacexsi/spacexsi-wordmark-white-transparent.svg'),

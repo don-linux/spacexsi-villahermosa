@@ -11,13 +11,13 @@ import './globals.css';
 const universalSans = localFont({
   src: [
     {
-      path: './fonts/UniversalSansGrokTest-Text-400-Trial.ttf',
+      path: './fonts/UniversalSans-Text-Regular.woff2',
       weight: '400',
       style: 'normal',
     },
     {
-      path: './fonts/UniversalSansGrokTest-Text-550-Trial.ttf',
-      weight: '550',
+      path: './fonts/UniversalSans-Text-Medium.woff2',
+      weight: '500',
       style: 'normal',
     },
   ],
@@ -25,7 +25,7 @@ const universalSans = localFont({
 });
 
 const universalDisplay = localFont({
-  src: './fonts/UniversalSansGrokTest-Display-400-Trial.ttf',
+  src: './fonts/UniversalSans-Display-Regular.woff2',
   weight: '400',
   variable: '--font-display',
 });
