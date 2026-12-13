@@ -50,10 +50,7 @@ export default function CodigoDeConductaPage() {
     <>
       <SiteHeader />
       <main className="flex-1">
-        <article
-          className="mx-auto w-full max-w-3xl px-5 py-16 md:px-6 md:py-20"
-          style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif' }}
-        >
+        <article className="mx-auto w-full max-w-3xl px-5 py-16 md:px-6 md:py-20">
           <BrandLockup />
 
           <h1 className="mt-10 text-center text-3xl font-semibold tracking-tight text-balance text-foreground md:text-4xl">

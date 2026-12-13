@@ -13,8 +13,6 @@ const PAPER: Record<ResolvedTheme, string> = { dark: '#0a0a0a', light: '#ffffff'
 const subscribeNothing = () => () => {};
 const MARK_SRC = '/brand/grok-bot/bw/01.svg';
 
-const cardFont = { fontFamily: 'ui-sans-serif, system-ui, sans-serif' } as const;
-
 export function TemplateCard({
   template,
   presentation,
@@ -49,7 +47,7 @@ function ListCard({
     <article className="flex flex-col gap-4 rounded-2xl border border-foreground/[0.08] p-3 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 items-center gap-4">
         <BotFace template={template} theme={theme} mounted={mounted} />
-        <div className="min-w-0" style={cardFont}>
+        <div className="min-w-0">
           <h2 className="truncate text-[15px] leading-snug font-medium text-foreground">
             {template.name}
           </h2>
@@ -110,13 +108,13 @@ function FlipCard({
         >
           <div className="flex items-center gap-4">
             <BotFace template={template} theme={theme} mounted={mounted} />
-            <div className="min-w-0" style={cardFont}>
+            <div className="min-w-0">
               <h2 className="text-xl text-foreground">{template.name}</h2>
               <p className="mt-1 text-sm text-foreground/50">{template.author}</p>
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-foreground/70" style={cardFont}>
+          <p className="mt-5 text-sm leading-relaxed text-foreground/70">
             {template.description}
           </p>
 
@@ -226,7 +224,7 @@ function ChipGroups({ template }: { template: CommunityTemplate }) {
   if (groups.length === 0) return null;
 
   return (
-    <div className="mt-5 flex flex-col gap-4" style={cardFont}>
+    <div className="mt-5 flex flex-col gap-4">
       {groups.map((group) => (
         <ChipList key={group.label} label={group.label} items={group.items} />
       ))}
