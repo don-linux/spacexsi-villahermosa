@@ -208,35 +208,23 @@ export default function CodigoDeConductaPage() {
 
 function BrandLockup() {
   return (
-    <div className="mx-auto flex max-w-full items-center justify-center gap-3 sm:gap-4">
-      <img
-        src="/brand/spacexsi/spacexsi-symbol-white-transparent.svg"
-        alt=""
-        width={2176}
-        height={831}
-        className="theme-dark-only h-7 w-auto sm:h-9"
-      />
-      <img
-        src="/brand/spacexsi/spacexsi-symbol-black-transparent.svg"
-        alt=""
-        width={2176}
-        height={831}
-        className="theme-light-only h-7 w-auto sm:h-9"
-      />
-      <img
-        src="/brand/spacexsi/spacexsi-wordmark-white-transparent.svg"
-        alt="SpaceXSI"
-        width={147}
-        height={19}
-        className="theme-dark-only h-7 w-auto sm:h-9"
-      />
-      <img
-        src="/brand/spacexsi/spacexsi-wordmark-black-transparent.svg"
-        alt="SpaceXSI"
-        width={147}
-        height={19}
-        className="theme-light-only h-7 w-auto sm:h-9"
-      />
+    <div className="flex justify-center">
+      <span className="block" style={{ translate: 'var(--wordmark-ink-shift) 0' }}>
+        <img
+          src="/brand/spacexsi/spacexsi-wordmark-white-transparent.svg"
+          alt="SpaceXSI"
+          width={147}
+          height={19}
+          className="theme-dark-only h-7 w-auto sm:h-9"
+        />
+        <img
+          src="/brand/spacexsi/spacexsi-wordmark-black-transparent.svg"
+          alt="SpaceXSI"
+          width={147}
+          height={19}
+          className="theme-light-only h-7 w-auto sm:h-9"
+        />
+      </span>
     </div>
   );
 }
