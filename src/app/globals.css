@@ -127,27 +127,34 @@ html:has([data-intro='pending']) {
   .nav-logo-label {
     opacity: 0;
     transform: translateX(-6px);
-    transition:
-      opacity 150ms ease,
-      transform 150ms ease;
   }
 
-  .nav-logo-label-in {
+  /* The bar wipe finishes last: 0.89s, already 60ms in when it starts. Plays once. */
+  .nav-mark-play + .nav-logo-label {
+    animation: nav-label-in 500ms ease 830ms both;
+  }
+
+  .nav-mark-settled + .nav-logo-label {
     opacity: 1;
     transform: none;
-    transition-duration: 500ms;
   }
 
-  .nav-mark-sweep {
-    transition: opacity 500ms ease;
+  /* Navbar X from spacexsi.com: paper panels slide off the strokes. */
+  .nav-mark {
+    --paper: var(--background);
+    --draw: cubic-bezier(0.83, 0, 0.17, 1);
+    --swoosh-for: 1.03s;
+    --swoosh-after: -290ms;
+    --bar-for: 0.89s;
+    --bar-after: -60ms;
   }
 
-  .nav-mark-sweep-out {
-    opacity: 0;
-  }
-
-  .nav-mark-in {
-    animation: fadeIn 500ms ease both;
+  .nav-mark-swoosh,
+  .nav-mark-bar {
+    pointer-events: none;
+    opacity: 0.999;
+    position: absolute;
+    inset: 0;
   }
 
   .nav-link {
@@ -425,6 +432,73 @@ html:has([data-intro='pending']) {
   }
 }
 
+@keyframes nav-label-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nav-mark-uncover-left {
+  from {
+    transform: translate(0);
+  }
+  to {
+    transform: translate(-100%);
+  }
+}
+
+@keyframes nav-mark-uncover-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-mark-play .nav-mark-swoosh::before,
+  .nav-mark-play .nav-mark-bar::before,
+  .nav-mark-hold .nav-mark-swoosh::before,
+  .nav-mark-hold .nav-mark-bar::before {
+    content: '';
+    background: var(--paper);
+    position: absolute;
+  }
+
+  .nav-mark-swoosh::before {
+    inset: -10% var(--right) -10% var(--left);
+  }
+
+  .nav-mark-bar::before {
+    inset: var(--top) -10% var(--bottom);
+  }
+
+  /* Covered until the loading screen is gone. One play, then the panels stay off. */
+  .nav-mark-hold .nav-mark-swoosh::before {
+    transform: translate(0);
+  }
+
+  .nav-mark-hold .nav-mark-bar::before {
+    transform: translateY(0);
+  }
+
+  .nav-mark-play .nav-mark-swoosh::before {
+    animation: var(--swoosh-for) var(--draw) var(--swoosh-after) backwards nav-mark-uncover-left;
+    transform: translate(-100%);
+  }
+
+  .nav-mark-play .nav-mark-bar::before {
+    animation: var(--bar-for) var(--draw) var(--bar-after) backwards nav-mark-uncover-down;
+    transform: translateY(100%);
+  }
+}
+
 @keyframes revealIn {
   from {
     opacity: 0;
@@ -698,7 +772,12 @@ body:has([data-intro='revealing']) .cursor-playlist {
     animation: none;
   }
 
-  .nav-logo-label,
+  .nav-logo-label {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
   .luma-ticket-poster,
   .cursor-playlist-pill,
   .cursor-playlist-label,
