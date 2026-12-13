@@ -30,9 +30,9 @@ const FOOTER_HREFS: Record<string, string> = {
   Créditos: '/creditos',
   'Próximos meetups': '/eventos/proximos',
   'Eventos pasados': '/eventos/pasados',
-  'API de SpaceXSI': 'https://x.ai/api',
-  'Documentacion de SpaceXSI': 'https://docs.x.ai/overview',
-  'Novedades de xAI': 'https://x.ai/news',
+  'API de SpaceXSI': 'https://grok.com/product/api',
+  'Documentacion de SpaceXSI': 'https://docs.grok.com/overview',
+  'Novedades de xAI': 'https://spacexsi.com/news',
   'Herramientas de la comunidad': '/herramientas',
 };
 
