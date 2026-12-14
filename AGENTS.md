@@ -18,9 +18,13 @@ El trial oficial del configurador sigue sin acentos (solo Basic Latin). La licen
 
 ## Imágenes
 
-El archivo que entra al repo es el original, en la calidad en que llegó. No lo conviertas a JPG ni lo recomprimas antes de subirlo.
+Figma exporta portadas, flyers y fotos a resolución de redes. En la web eso pesa de más y se siente al cargar. La copia que entra al repo se queda en el mismo formato: un PNG sigue siendo PNG y un JPG sigue siendo JPG. No recortes, no subas de tamaño y no cambies colores.
 
-`next/image` optimiza una sola vez, al servir. Flyers, portadas y cualquier pieza con texto, código QR o fotografía usan `quality={90}`. El 75 de Next se queda para el resto.
+Si el lado largo pasa de 2560 px, bájalo a 2560 con Lanczos. 2560 cubre el lightbox en una pantalla retina; más de eso no se ve y sí se descarga. Después comprime sin pérdida. En un PNG, oxipng, sin cuantizar y conservando el alfa. Si ese paso pesa más que el archivo ya escalado, quédate con el escalado. Si `oxipng` no está, instálalo sin tocar `package.json`.
+
+Un JPG que ya mide 2560 o menos se queda como llegó: ya viene comprimido, y volver a guardarlo no es sin pérdida. Uno por encima de 2560 sí se escala, y al guardarlo usa calidad 90. No lo bajes de ahí.
+
+`next/image` optimiza otra vez al servir. Flyers, portadas y cualquier pieza con texto, código QR o fotografía usan `quality={90}`. El 75 de Next se queda para el resto.
 
 En Next 16, `images.qualities` de `next.config.ts` tiene que incluir ese 90. Si no está en la lista, Next lo acerca a 75. No uses `unoptimized` para saltarte esa compresión.
 
