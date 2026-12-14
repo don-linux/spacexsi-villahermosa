@@ -46,13 +46,13 @@ const NAV_ITEMS: NavItem[] = [
     label: 'Recursos',
     items: [
       {
-        label: 'API de SpaceXSI',
+        label: 'API de Grok',
         description: 'Modelos, precios y llaves',
         href: 'https://grok.com/product/api',
         external: true,
       },
       {
-        label: 'Documentacion de SpaceXSI',
+        label: 'Documentacion de Grok',
         description: 'Referencia oficial',
         href: 'https://docs.grok.com/overview',
         external: true,

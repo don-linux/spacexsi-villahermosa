@@ -14,7 +14,7 @@ const FOOTER_COLUMNS: FooterGroup[][] = [
   [
     {
       title: 'Recursos',
-      links: ['API de SpaceXSI', 'Documentacion de SpaceXSI', 'Novedades de SpaceXSI'],
+      links: ['API de Grok', 'Documentacion de Grok', 'Novedades de SpaceXSI'],
     },
     { title: 'Herramientas', links: ['Herramientas de la comunidad'] },
   ],
@@ -30,8 +30,8 @@ const FOOTER_HREFS: Record<string, string> = {
   Créditos: '/creditos',
   'Próximos meetups': '/eventos/proximos',
   'Eventos pasados': '/eventos/pasados',
-  'API de SpaceXSI': 'https://grok.com/product/api',
-  'Documentacion de SpaceXSI': 'https://docs.grok.com/overview',
+  'API de Grok': 'https://grok.com/product/api',
+  'Documentacion de Grok': 'https://docs.grok.com/overview',
   'Novedades de SpaceXSI': 'https://spacexsi.com/news',
   'Herramientas de la comunidad': '/herramientas',
 };
