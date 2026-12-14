@@ -70,7 +70,7 @@ export function SiteFooter() {
           </Link>
           <p className="mt-4 text-[13px] text-foreground/50">© 2026 SpaceXSI Villahermosa</p>
           <ThemeToggle
-            className="-ml-2.5 mt-1 size-11 self-start hover:bg-foreground/[0.08]"
+            className="mt-1 -ml-2.5 size-11 self-start hover:bg-foreground/[0.08]"
             iconClassName="size-6"
           />
         </div>
