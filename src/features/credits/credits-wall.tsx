@@ -233,7 +233,8 @@ export function CreditsWall({ claim, lumaUrl }: { claim: Claim | null; lumaUrl: 
         <div className={styles.duo}>
           <div className={styles.anchor}>
             <section className={styles.copy}>
-              <GrokBotWordmark className={styles.wordmark} />
+              {/* Official file pads 23.5 around the letters; crop to the ink so it lines up with the line below. */}
+              <GrokBotWordmark className={styles.wordmark} viewBox="23.5 23.5 379.6366 72.004" />
               <p className={styles.place}>{qrOpen ? 'Créditos del meetup' : `Meetup ${CITY}`}</p>
               <button
                 ref={claimRef}
