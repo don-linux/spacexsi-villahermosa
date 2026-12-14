@@ -11,9 +11,12 @@ export default function Home() {
   return (
     <IntroGate>
       <SiteHeader />
-      {/* 4rem is the sticky header's height, so the hero alone fills the first screen. */}
+      {/*
+        4rem is the sticky header. The hero is pulled up under it so the eclipse
+        fills the first screen, and the next section still starts at the fold.
+      */}
       <main className="flex flex-1 flex-col">
-        <div className="flex min-h-[calc(100dvh-4rem)] flex-col">
+        <div className="-mt-16 flex min-h-dvh flex-col">
           <Hero />
         </div>
         <BotCradle />

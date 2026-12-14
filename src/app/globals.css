@@ -226,12 +226,49 @@ html:has([data-intro='pending']) {
     animation: fadeIn 200ms ease both;
   }
 
-  .hero-glow {
+  /*
+   * Eclipse field from designs.here. Hidden in light mode: the art is a dark
+   * world, and the hero type would disappear on it. The fade is only the seam
+   * with the next section, so the shader's blue-black meets the page black.
+   */
+  .hero-eclipse {
     position: absolute;
-    inset: -4rem 0 auto;
+    inset: 0;
+    z-index: -1;
+    background: #05060a;
+    pointer-events: none;
+  }
+
+  .hero-eclipse-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* The rim takes this colour. */
+    color: #4f7dff;
+  }
+
+  .hero-eclipse-fade {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 42%;
+    background: linear-gradient(to bottom, transparent 0%, transparent 18%, var(--background) 100%);
+  }
+
+  :root.light .hero-eclipse {
+    display: none;
+  }
+
+  /* The wash that used to sit at the top of the hero, now at the end of the page. */
+  .footer-glow {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
     height: 70%;
     background: radial-gradient(
-      ellipse 45% 55% at 50% 0%,
+      ellipse 45% 55% at 50% 100%,
       color-mix(in oklab, var(--foreground) 7%, transparent),
       transparent 70%
     );
@@ -390,13 +427,6 @@ html:has([data-intro='pending']) {
     height: 2.75rem;
   }
 
-  .hero-underline {
-    text-decoration-line: underline;
-    text-decoration-color: color-mix(in oklab, var(--foreground) 35%, transparent);
-    text-decoration-thickness: 0.045em;
-    text-underline-offset: 0.16em;
-  }
-
   .page-title {
     font-family: var(--font-display), var(--font-sans);
     font-weight: 400;
@@ -482,6 +512,12 @@ html:has([data-intro='pending']) {
 
   .nav-mark-bar::before {
     inset: var(--top) -10% var(--bottom);
+  }
+
+  /* Nothing on screen until the wipe. The original starts immediately on a flat page, so the
+     paper panels disappear into the background. Here they would sit on the eclipse as a silhouette. */
+  .nav-mark-hold {
+    visibility: hidden;
   }
 
   /* Covered until the loading screen is gone. One play, then the panels stay off. */

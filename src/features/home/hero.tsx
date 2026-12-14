@@ -4,14 +4,16 @@ import type { CSSProperties } from 'react';
 import { ArrowUpRightIcon } from '@/components/ui/icons';
 import { Pill } from '@/components/ui/pill';
 
+import { EclipseBackground } from './eclipse-background';
+
 function revealDelay(ms: number) {
   return { '--reveal-delay': `${ms}ms` } as CSSProperties;
 }
 
 export function Hero() {
   return (
-    <section className="relative flex flex-1 flex-col items-center justify-center px-5 pt-16 pb-28 text-center md:pt-20">
-      <div className="hero-glow" aria-hidden />
+    <section className="relative isolate flex flex-1 flex-col items-center justify-center px-5 pt-32 pb-28 text-center md:pt-36">
+      <EclipseBackground />
 
       <Link
         href="/eventos/proximos"
@@ -43,7 +45,7 @@ export function Hero() {
         className="reveal hero-title mt-6 font-normal tracking-[-0.035em] text-foreground"
         style={revealDelay(320)}
       >
-        La Super Inteligencia en Villahermosa, está <span className="hero-underline">aquí</span>.
+        La Super Inteligencia en Villahermosa, está aquí
       </h1>
 
       <p

@@ -14,7 +14,7 @@ const FOOTER_COLUMNS: FooterGroup[][] = [
   [
     {
       title: 'Recursos',
-      links: ['API de SpaceXSI', 'Documentacion de SpaceXSI', 'Novedades de xAI'],
+      links: ['API de SpaceXSI', 'Documentacion de SpaceXSI', 'Novedades de SpaceXSI'],
     },
     { title: 'Herramientas', links: ['Herramientas de la comunidad'] },
   ],
@@ -32,14 +32,15 @@ const FOOTER_HREFS: Record<string, string> = {
   'Eventos pasados': '/eventos/pasados',
   'API de SpaceXSI': 'https://grok.com/product/api',
   'Documentacion de SpaceXSI': 'https://docs.grok.com/overview',
-  'Novedades de xAI': 'https://spacexsi.com/news',
+  'Novedades de SpaceXSI': 'https://spacexsi.com/news',
   'Herramientas de la comunidad': '/herramientas',
 };
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-foreground/[0.06]">
-      <div className="reveal mx-auto grid w-full max-w-6xl gap-x-10 gap-y-12 px-5 pt-14 pb-10 md:px-6 lg:grid-cols-[13rem_1fr] lg:grid-rows-[auto_1fr]">
+    <footer className="relative isolate border-t border-foreground/[0.06]">
+      <div className="footer-glow" aria-hidden />
+      <div className="reveal relative mx-auto grid w-full max-w-6xl gap-x-10 gap-y-12 px-5 pt-14 pb-10 md:px-6 lg:grid-cols-[13rem_1fr] lg:grid-rows-[auto_1fr]">
         <div className="flex flex-col gap-4">
           <Link href="/" className="block w-fit rounded-sm outline-offset-4">
             <img

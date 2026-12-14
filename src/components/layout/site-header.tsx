@@ -65,7 +65,7 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   { label: 'Créditos', href: '/creditos' },
-  { label: 'Novedades de xAI', href: 'https://spacexsi.com/news', external: true },
+  { label: 'Novedades de SpaceXSI', href: 'https://spacexsi.com/news', external: true },
 ];
 
 const CONTACT_LINKS: NavLink[] = [
