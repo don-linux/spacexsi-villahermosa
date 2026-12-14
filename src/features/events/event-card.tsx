@@ -1,26 +1,27 @@
-import Image, { type StaticImageData } from 'next/image';
+import Image from 'next/image';
 import Link from 'next/link';
 
 import { cn } from '@/lib/utils';
 
+import type { PastEventCardData, Presentation } from './event-list';
 import { LumaLogo } from './luma-logo';
 
-export type PastEventCardData = {
-  slug: string;
-  title: string;
-  date: string;
-  city: string;
-  venue: string;
-  lumaUrl?: string;
-  cover: { src: StaticImageData; alt: string; quality?: number };
-};
-
-type Presentation = 'feature' | 'grid' | 'list';
-
 function coverSizes(presentation: Presentation) {
+  // Page is max-w-6xl with px-5 / md:px-6. The image sits inside a 1px border.
+  // Column breaks sit 1rem past the grid threshold: 100vw includes a classic
+  // scrollbar, and the cell is that much narrower.
   if (presentation === 'list') return '5rem';
-  if (presentation === 'feature') return '(min-width: 768px) 36rem, 100vw';
-  return '(min-width: 1024px) 22rem, (min-width: 640px) 50vw, 100vw';
+  if (presentation === 'feature') {
+    return '(min-width: 768px) calc((min(100vw, 72rem) - 3rem - 2px) / 2), calc(100vw - 2.5rem - 2px)';
+  }
+  return [
+    '(min-width: 1152px) calc(16.5rem - 2px)',
+    '(min-width: 1136px) calc((100vw - 6rem) / 4 - 2px)',
+    '(min-width: 864px) calc((100vw - 5rem) / 3 - 2px)',
+    '(min-width: 768px) calc((100vw - 4rem) / 2 - 2px)',
+    '(min-width: 584px) calc((100vw - 3.5rem) / 2 - 2px)',
+    'calc(100vw - 2.5rem - 2px)',
+  ].join(', ');
 }
 
 function LumaMark({ compact }: { compact: boolean }) {
@@ -32,6 +33,7 @@ function LumaMark({ compact }: { compact: boolean }) {
       )}
     >
       <LumaLogo className={compact ? 'h-2.5 w-auto' : 'h-3.5 w-auto'} />
+      <span className="sr-only">En Luma</span>
     </span>
   );
 }
@@ -78,7 +80,7 @@ export function EventCard({
           className="object-contain"
           preload={preload}
         />
-        {event.lumaUrl ? <LumaMark compact={list} /> : null}
+        {event.hasLuma ? <LumaMark compact={list} /> : null}
       </span>
       <span
         className={cn(

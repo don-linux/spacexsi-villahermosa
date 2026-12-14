@@ -2,14 +2,11 @@
 
 import { useState } from 'react';
 
-import { FilterChip } from '@/components/ui/filter-chip';
-
+import { ListingViewToggle, type ListingView } from './listing-view';
 import { SectionCard, type ToolSectionCardData } from './section-card';
 
-type View = 'grid' | 'list';
-
 export function ToolSectionsBrowser({ sections }: { sections: ToolSectionCardData[] }) {
-  const [view, setView] = useState<View>('grid');
+  const [view, setView] = useState<ListingView>('grid');
 
   return (
     <section>
@@ -20,18 +17,7 @@ export function ToolSectionsBrowser({ sections }: { sections: ToolSectionCardDat
             Herramientas creadas por la comunidad para la comunidad
           </p>
         </header>
-        <div
-          role="group"
-          aria-label="Vista del listado"
-          className="inline-flex w-fit rounded-full bg-foreground/[0.06] p-1"
-        >
-          <FilterChip pressed={view === 'grid'} onSelect={() => setView('grid')}>
-            Rejilla
-          </FilterChip>
-          <FilterChip pressed={view === 'list'} onSelect={() => setView('list')}>
-            Listado
-          </FilterChip>
-        </div>
+        <ListingViewToggle view={view} onView={setView} />
       </div>
 
       {sections.length === 0 ? (

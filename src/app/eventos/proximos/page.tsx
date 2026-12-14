@@ -1,26 +1,21 @@
 import type { Metadata } from 'next';
 
 import { GROK_BOT_SILHOUETTE_MARKS, GrokBotMark } from '@/components/ui/grok-bot-mark';
-import { EventCard, type PastEventCardData } from '@/features/events/event-card';
+import { EventCard } from '@/features/events/event-card';
+import { eventCardsClass, toEventCard } from '@/features/events/event-list';
 import { upcomingEvents } from '@/features/events/upcoming';
+import { routeMeta } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Proximos meetups · SpaceXSI Villahermosa',
   description: 'Lo que sigue de SpaceXSI en Villahermosa.',
+  ...routeMeta('/eventos/proximos'),
 };
 
 const EMPTY_COPY =
   'Ups! Por el momento no hay eventos planeados, vuelve aqui despues para ver si hay algo ;)';
 
-const cards: PastEventCardData[] = upcomingEvents.map((event) => ({
-  slug: event.slug,
-  title: event.title,
-  date: event.date,
-  city: event.city,
-  venue: event.venue,
-  lumaUrl: event.lumaUrl,
-  cover: event.cover,
-}));
+const cards = upcomingEvents.map(toEventCard);
 
 const presentation = cards.length === 1 ? 'feature' : 'grid';
 
@@ -34,13 +29,7 @@ export default function UpcomingMeetupsPage() {
         </p>
       </header>
       {cards.length > 0 ? (
-        <ul
-          className={
-            presentation === 'feature'
-              ? 'mt-8'
-              : 'mt-8 grid [grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))] gap-4'
-          }
-        >
+        <ul className={eventCardsClass(presentation)}>
           {cards.map((event, index) => (
             <li key={event.slug} className="min-w-0">
               <EventCard

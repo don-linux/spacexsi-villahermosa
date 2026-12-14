@@ -51,27 +51,28 @@ export function SiteFooter() {
     <footer className="relative isolate border-t border-foreground/[0.06]">
       <div className="footer-glow" aria-hidden />
       <div className="reveal relative mx-auto grid w-full max-w-6xl items-start gap-x-10 gap-y-12 px-5 pt-14 pb-10 md:px-6 lg:grid-cols-[auto_1fr]">
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="block w-fit rounded-sm outline-offset-4">
-              <img
-                src="/brand/spacexsi/spacexsi-wordmark-white-transparent.svg"
-                alt="SpaceXSI"
-                width={482}
-                height={59}
-                className="theme-dark-only h-[1.2rem] w-auto"
-              />
-              <img
-                src="/brand/spacexsi/spacexsi-wordmark-black-transparent.svg"
-                alt="SpaceXSI"
-                width={482}
-                height={59}
-                className="theme-light-only h-[1.2rem] w-auto"
-              />
-            </Link>
-            <ThemeToggle className="size-11 hover:bg-foreground/[0.08]" iconClassName="size-6" />
-          </div>
-          <p className="text-[13px] text-foreground/50">© 2026 SpaceXSI Villahermosa</p>
+        <div className="flex w-full max-w-[17.5rem] flex-col">
+          <Link href="/" className="block w-full rounded-sm outline-offset-4">
+            <img
+              src="/brand/spacexsi/spacexsi-wordmark-white-transparent.svg"
+              alt="SpaceXSI"
+              width={482}
+              height={59}
+              className="theme-dark-only block h-auto w-full"
+            />
+            <img
+              src="/brand/spacexsi/spacexsi-wordmark-black-transparent.svg"
+              alt="SpaceXSI"
+              width={482}
+              height={59}
+              className="theme-light-only block h-auto w-full"
+            />
+          </Link>
+          <p className="mt-4 text-[13px] text-foreground/50">© 2026 SpaceXSI Villahermosa</p>
+          <ThemeToggle
+            className="-ml-2.5 mt-1 size-11 self-start hover:bg-foreground/[0.08]"
+            iconClassName="size-6"
+          />
         </div>
 
         <nav
@@ -95,6 +96,9 @@ export function SiteFooter() {
                             className="text-[13px] text-foreground/55 transition-colors hover:text-foreground"
                           >
                             {label}
+                            {external ? (
+                              <span className="sr-only">, se abre en otra ventana</span>
+                            ) : null}
                           </a>
                         </li>
                       );

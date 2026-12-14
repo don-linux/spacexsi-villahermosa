@@ -28,20 +28,30 @@ export function XHome() {
     <section aria-labelledby="x-home" className="px-5 pt-8 pb-28 md:px-6 md:pt-12">
       <header className="mx-auto max-w-2xl text-center">
         <h2 id="x-home" className="page-title text-3xl text-foreground md:text-4xl">
-          Lo que pasa en la comunidad se queda{' '}
-          <span className="whitespace-nowrap">
-            en <XMark />
+          <span className="sr-only">Lo que pasa en la comunidad se queda en X</span>
+          <span aria-hidden>
+            Lo que pasa en la comunidad se queda{' '}
+            <span className="whitespace-nowrap">
+              en <XMark />
+            </span>
           </span>
         </h2>
         <p className="mt-3 text-base text-pretty text-foreground/60 md:text-lg">
-          Lo que pasa en los meetups tambien se vive{' '}
-          <span className="whitespace-nowrap">
-            en <XMark />.
-          </span>{' '}
-          Entra a la conversacion!
-          <br />
-          Etiqueta a las cuentas del producto con el que estes construyendo, puede que alguien del
-          equipo este viendo!
+          <span className="sr-only">
+            Lo que pasa en los meetups tambien se vive en X. Entra a la conversacion! Etiqueta a las
+            cuentas del producto con el que estes construyendo, puede que alguien del equipo este
+            viendo!
+          </span>
+          <span aria-hidden>
+            Lo que pasa en los meetups tambien se vive{' '}
+            <span className="whitespace-nowrap">
+              en <XMark />.
+            </span>{' '}
+            Entra a la conversacion!
+            <br />
+            Etiqueta a las cuentas del producto con el que estes construyendo, puede que alguien del
+            equipo este viendo!
+          </span>
         </p>
       </header>
       <ul className="x-home-grid mx-auto mt-10 w-full max-w-6xl md:mt-14">
@@ -57,6 +67,7 @@ export function XHome() {
                 <AccountLogo kind={account.logo} />
               </span>
               <Pill tone="solid">@{account.handle}</Pill>
+              <span className="sr-only">, se abre en otra ventana</span>
             </a>
           </li>
         ))}

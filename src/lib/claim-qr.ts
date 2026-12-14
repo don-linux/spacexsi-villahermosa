@@ -45,16 +45,25 @@ export type TemplateQr = {
  */
 const TEMPLATE_MARGIN = 4;
 
+/**
+ * Same URL always draws the same card. The tools grid remounts every card when the
+ * view toggles, and each SVG is ~30KB of string work. The map only stores that pure
+ * result, never request data.
+ */
+const templateQrCache = new Map<string, TemplateQr | null>();
+
 /** A template QR with a blank center for the Grok Bot mark. */
 export function templateQrSvg(url: string): TemplateQr | null {
+  if (templateQrCache.has(url)) return templateQrCache.get(url) ?? null;
   const drawn = drawQr(url, {
     ecc: 'H',
     margin: TEMPLATE_MARGIN,
     sharp: true,
     clearCenter: true,
   });
-  if (!drawn) return null;
-  return { svg: drawn.svg, markSize: drawn.markSize };
+  const qr = drawn ? { svg: drawn.svg, markSize: drawn.markSize } : null;
+  templateQrCache.set(url, qr);
+  return qr;
 }
 
 function drawQr(
@@ -63,7 +72,14 @@ function drawQr(
 ): { svg: string; markSize: number } | null {
   const href = url.trim();
   if (!isHttpUrl(href)) return null;
-  const { data, size, types } = encode(href, { border: 0, ecc: options.ecc });
+  // uqr throws RangeError when the URL does not fit. Callers treat that as no QR.
+  let encoded: ReturnType<typeof encode>;
+  try {
+    encoded = encode(href, { border: 0, ecc: options.ecc });
+  } catch {
+    return null;
+  }
+  const { data, size, types } = encoded;
   const margin = options.margin;
   const view = size + margin * 2;
   const center = margin + size / 2;

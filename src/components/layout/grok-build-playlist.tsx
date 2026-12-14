@@ -123,7 +123,7 @@ export function GrokBuildPlaylist() {
         unbind = bindPlayback(controller, (event) => {
           const nextPlaying = event.data.isPaused === false;
           playingRef.current = nextPlaying;
-          setPlaying(nextPlaying);
+          setPlaying((current) => (current === nextPlaying ? current : nextPlaying));
         });
         if (pendingPlayRef.current) {
           pendingPlayRef.current = false;
@@ -154,8 +154,9 @@ export function GrokBuildPlaylist() {
   };
 
   return (
-    <div
+    <section
       className={cn('grok-build-playlist', playing && 'is-playing')}
+      aria-label="Playlist de Grok Build"
       onPointerEnter={arm}
       onFocus={arm}
     >
@@ -209,12 +210,12 @@ export function GrokBuildPlaylist() {
           href={PLAYLIST_URL}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Abrir en Spotify"
+          aria-label="Abrir en Spotify, se abre en otra ventana"
         >
           <span>en</span>
           <img src="/brand/spotify/wordmark.svg" alt="" width={54} height={15} />
         </a>
       </div>
-    </div>
+    </section>
   );
 }

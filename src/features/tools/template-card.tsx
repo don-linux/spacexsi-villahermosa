@@ -204,6 +204,7 @@ function AddLink({ href }: { href: string }) {
       onClick={stopCardFlip}
     >
       Agregar a Grok Bot
+      <span className="sr-only">, se abre en otra ventana</span>
     </Pill>
   );
 }

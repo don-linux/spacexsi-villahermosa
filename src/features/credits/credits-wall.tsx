@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {
   useEffect,
   useEffectEvent,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -87,6 +88,7 @@ export function CreditsWall({ claim, lumaUrl }: { claim: Claim | null; lumaUrl: 
   const viewChanged = useRef(false);
   const backRef = useRef<HTMLButtonElement>(null);
   const claimRef = useRef<HTMLButtonElement>(null);
+  const claimPanelId = useId();
 
   const color = PALETTE[theme].includes(look.color) ? look.color : FALLBACK_COLOR[theme];
 
@@ -157,14 +159,15 @@ export function CreditsWall({ claim, lumaUrl }: { claim: Claim | null; lumaUrl: 
   }, []);
 
   useEffect(() => {
-    const morph = window.setInterval(() => {
+    // `restartMorph` replaces this id. Clear whatever is current, or a hidden page
+    // (Next keeps it mounted) leaks the new interval and morphs twice as fast on return.
+    morphTimer.current = window.setInterval(() => {
       if (!partyRef.current) setLook((current) => nextLook(current, themeRef.current));
     }, MORPH_MS);
-    morphTimer.current = morph;
     const onKeyDown = (event: KeyboardEvent) => handleKeyDown(event);
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      window.clearInterval(morph);
+      window.clearInterval(morphTimer.current);
       window.clearTimeout(partyTimer.current);
       window.removeEventListener('keydown', onKeyDown);
     };
@@ -199,7 +202,7 @@ export function CreditsWall({ claim, lumaUrl }: { claim: Claim | null; lumaUrl: 
             href={lumaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Evento en Luma"
+            aria-label="Evento en Luma, se abre en otra ventana"
             title="Evento en Luma"
             className={styles.cornerLink}
           >
@@ -241,6 +244,7 @@ export function CreditsWall({ claim, lumaUrl }: { claim: Claim | null; lumaUrl: 
                 type="button"
                 className={cn(styles.textLink, styles.claim)}
                 aria-expanded={qrOpen}
+                aria-controls={claimPanelId}
                 inert={qrOpen}
                 onClick={openQr}
               >
@@ -249,7 +253,7 @@ export function CreditsWall({ claim, lumaUrl }: { claim: Claim | null; lumaUrl: 
             </section>
           </div>
 
-          <aside className={styles.reveal} inert={!qrOpen}>
+          <aside id={claimPanelId} className={styles.reveal} inert={!qrOpen}>
             <div className={styles.revealBody}>
               {claim ? (
                 <>

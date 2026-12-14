@@ -4,7 +4,10 @@ import localFont from 'next/font/local';
 
 import { GrokBuildPlaylist } from '@/components/layout/grok-build-playlist';
 import { Providers } from '@/components/providers';
+import { SITE_DESCRIPTION, SITE_NAME, siteOrigin } from '@/lib/site';
 import { cn } from '@/lib/utils';
+
+import { SiteJsonLd } from './site-json-ld';
 
 import './globals.css';
 
@@ -30,24 +33,22 @@ const universalDisplay = localFont({
   variable: '--font-display',
 });
 
-const PRODUCTION_ORIGIN = 'https://spacexsi-villahermosa.vercel.app';
-
-function siteOrigin(): string {
-  if (process.env.VERCEL_ENV !== 'preview') return PRODUCTION_ORIGIN;
-  const host = process.env.VERCEL_URL;
-  if (!host) return PRODUCTION_ORIGIN;
-  const origin = `https://${host}`;
-  return URL.canParse(origin) ? origin : PRODUCTION_ORIGIN;
-}
-
 const metadataBase = new URL(siteOrigin());
 
 export const metadata: Metadata = {
   metadataBase,
-  title: 'SpaceXSI Villahermosa',
-  description: 'SpaceXSI Villahermosa',
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    siteName: SITE_NAME,
+    locale: 'es_MX',
+    type: 'website',
+  },
   twitter: {
     card: 'summary_large_image',
+  },
+  other: {
+    'is-agentic-site-type': 'business',
   },
 };
 
@@ -64,13 +65,12 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
+        <SiteJsonLd />
         <noscript>
           <style>{`.intro-screen{display:none}[data-intro] .reveal{opacity:1;animation:none}`}</style>
         </noscript>
-        <Providers>
-          {children}
-          <GrokBuildPlaylist />
-        </Providers>
+        <Providers>{children}</Providers>
+        <GrokBuildPlaylist />
         <Analytics />
       </body>
     </html>

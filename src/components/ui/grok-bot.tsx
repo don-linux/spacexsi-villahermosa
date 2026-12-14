@@ -29,6 +29,8 @@ type GrokBotProps = {
 
 /** Hidden tabs suspend rAF; a bounded step keeps the scene from leaping forward on return. */
 const MAX_STEP = 0.064;
+/** `useId()` includes characters that are not valid in an SVG id. */
+const ID_UNSAFE = /[^a-zA-Z0-9_-]/g;
 
 /**
  * React port of grok-bot-meetup's `BloubBot.vue`, trimmed to what the credits wall uses: a live
@@ -44,7 +46,7 @@ export function GrokBot({
   trackPointer = true,
   decorative = false,
 }: GrokBotProps) {
-  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const uid = useId().replace(ID_UNSAFE, '');
   const maskId = `bot-mask-${uid}`;
   const svgRef = useRef<SVGSVGElement>(null);
   const clockRef = useRef(0);

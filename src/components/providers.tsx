@@ -1,8 +1,7 @@
 'use client';
 
-import { ThemeProvider as NextThemesProvider, useTheme } from 'next-themes';
+import { ThemeProvider as NextThemesProvider } from 'next-themes';
 import { useEffect, useSyncExternalStore, type ReactNode } from 'react';
-import { Toaster as Sonner } from 'sonner';
 
 export type ResolvedTheme = 'dark' | 'light';
 
@@ -11,13 +10,30 @@ const THEME_COLOR: Record<ResolvedTheme, string> = {
   light: '#ffffff',
 };
 
+const themeListeners = new Set<() => void>();
+let themeClassObserver: MutationObserver | null = null;
+
+/** One observer for every useResolvedTheme() call. Each call used to watch <html> on its own. */
 function subscribeClass(onStoreChange: () => void) {
-  const observer = new MutationObserver(onStoreChange);
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['class'],
-  });
-  return () => observer.disconnect();
+  themeListeners.add(onStoreChange);
+
+  if (!themeClassObserver) {
+    themeClassObserver = new MutationObserver(() => {
+      for (const listener of [...themeListeners]) listener();
+    });
+    themeClassObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+  }
+
+  return () => {
+    themeListeners.delete(onStoreChange);
+    if (themeListeners.size === 0 && themeClassObserver) {
+      themeClassObserver.disconnect();
+      themeClassObserver = null;
+    }
+  };
 }
 
 function classTheme(): ResolvedTheme {
@@ -33,16 +49,13 @@ function ThemeColor() {
   const theme = useResolvedTheme();
 
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const next = THEME_COLOR[theme];
+    if (meta?.getAttribute('content') === next) return;
+    meta?.setAttribute('content', next);
   }, [theme]);
 
   return null;
-}
-
-function Toaster() {
-  const { resolvedTheme } = useTheme();
-  const theme = resolvedTheme === 'dark' || resolvedTheme === 'light' ? resolvedTheme : 'system';
-  return <Sonner theme={theme} />;
 }
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -50,7 +63,6 @@ export function Providers({ children }: { children: ReactNode }) {
     <NextThemesProvider attribute="class" defaultTheme="dark" enableSystem storageKey="theme">
       <ThemeColor />
       {children}
-      <Toaster />
     </NextThemesProvider>
   );
 }

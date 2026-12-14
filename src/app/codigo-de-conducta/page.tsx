@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
+import { routeMeta } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Código de conducta · SpaceXSI Villahermosa',
+  description: 'Normas de la comunidad SpaceXSI para una participación libre de acoso.',
+  ...routeMeta('/codigo-de-conducta'),
 };
 
 const POSITIVE_BEHAVIORS = [

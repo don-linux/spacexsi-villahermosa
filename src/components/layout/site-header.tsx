@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import type { ComponentType, PointerEvent, ReactNode, SVGProps } from 'react';
+import type { ComponentType, PointerEvent, ReactNode, RefObject, SVGProps } from 'react';
 
-import { ChevronDownIcon, InstagramIcon, XIcon } from '@/components/ui/icons';
+import { ChevronDownIcon, InstagramIcon, WhatsAppIcon, XIcon } from '@/components/ui/icons';
 import { Pill } from '@/components/ui/pill';
 import { cn } from '@/lib/utils';
 
@@ -75,6 +75,13 @@ const NAV_ITEMS: NavItem[] = [
 
 const CONTACT_LINKS: NavLink[] = [
   {
+    label: 'WhatsApp',
+    description: '+52 993 238 8280',
+    href: 'https://wa.me/529932388280',
+    icon: WhatsAppIcon,
+    external: true,
+  },
+  {
     label: 'Instagram',
     description: '@donlinux.dev',
     href: 'https://www.instagram.com/donlinux.dev/',
@@ -106,19 +113,64 @@ const JOIN_LINKS: NavLink[] = [
 const MOBILE_BREAKPOINT_QUERY = '(min-width: 768px)';
 const HOVER_CLOSE_DELAY_MS = 120;
 
+function NewWindowHint() {
+  return <span className="sr-only">, se abre en otra ventana</span>;
+}
+
+function useHeaderScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    let current = window.scrollY > 8;
+    if (current) setScrolled(true);
+
+    const onScroll = () => {
+      const next = window.scrollY > 8;
+      if (next === current) return;
+      current = next;
+      setScrolled(next);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return scrolled;
+}
+
+function HeaderShell({
+  mobileOpen,
+  headerRef,
+  children,
+}: {
+  mobileOpen: boolean;
+  headerRef: RefObject<HTMLElement | null>;
+  children: ReactNode;
+}) {
+  const scrolled = useHeaderScrolled();
+  // `backdrop-filter` (like the reveal's transform) would become the containing block of the
+  // fixed mobile panel, so neither may sit on the header itself while the menu is open.
+  const surface = mobileOpen
+    ? 'border-foreground/[0.06] bg-background'
+    : scrolled
+      ? 'border-foreground/[0.06] bg-background/75 backdrop-blur-xl'
+      : 'border-transparent bg-transparent';
+
+  return (
+    <header
+      ref={headerRef}
+      className={cn('sticky top-0 z-50 border-b transition-colors duration-300', surface)}
+    >
+      {children}
+    </header>
+  );
+}
+
 export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const closeTimer = useRef(0);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
 
   useEffect(() => {
     if (!openMenu) return;
@@ -168,19 +220,8 @@ export function SiteHeader() {
   };
   const toggle = (label: string) => setOpenMenu((current) => (current === label ? null : label));
 
-  // `backdrop-filter` (like the reveal's transform) would become the containing block of the
-  // fixed mobile panel, so neither may sit on the header itself while the menu is open.
-  const surface = mobileOpen
-    ? 'border-foreground/[0.06] bg-background'
-    : scrolled
-      ? 'border-foreground/[0.06] bg-background/75 backdrop-blur-xl'
-      : 'border-transparent bg-transparent';
-
   return (
-    <header
-      ref={headerRef}
-      className={cn('sticky top-0 z-50 border-b transition-colors duration-300', surface)}
-    >
+    <HeaderShell mobileOpen={mobileOpen} headerRef={headerRef}>
       <div className="reveal mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 md:px-6">
         <div className="flex items-center gap-8">
           <NavLogo />
@@ -210,6 +251,7 @@ export function SiteHeader() {
                       {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     >
                       {item.label}
+                      {item.external ? <NewWindowHint /> : null}
                     </a>
                   </li>
                 ),
@@ -247,7 +289,7 @@ export function SiteHeader() {
             tone="solid"
             className="md:hidden"
             aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
+            aria-controls={mobileOpen ? 'mobile-menu' : undefined}
             onClick={() => setMobileOpen(true)}
           >
             Únete
@@ -257,7 +299,7 @@ export function SiteHeader() {
       </div>
 
       {mobileOpen ? <MobileMenu onNavigate={() => setMobileOpen(false)} /> : null}
-    </header>
+    </HeaderShell>
   );
 }
 
@@ -282,7 +324,7 @@ function NavDropdown({
         type="button"
         className="nav-link"
         aria-expanded={isOpen}
-        aria-controls={panelId}
+        aria-controls={isOpen ? panelId : undefined}
         onClick={onToggle}
       >
         {label}
@@ -317,7 +359,7 @@ function ContactButton({
         type="button"
         tone="soft"
         aria-expanded={isOpen}
-        aria-controls={panelId}
+        aria-controls={isOpen ? panelId : undefined}
         onClick={onToggle}
       >
         Contacto
@@ -349,7 +391,7 @@ function JoinButton({
           type="button"
           className="flex items-center pr-3 pl-4 transition-colors hover:bg-background/[0.1]"
           aria-expanded={isOpen}
-          aria-controls={panelId}
+          aria-controls={isOpen ? panelId : undefined}
           onClick={onToggle}
         >
           Únete
@@ -360,7 +402,7 @@ function JoinButton({
           className="flex items-center px-2.5 transition-colors hover:bg-background/[0.1]"
           aria-label="Más formas de unirte"
           aria-expanded={isOpen}
-          aria-controls={panelId}
+          aria-controls={isOpen ? panelId : undefined}
           onClick={onToggle}
         >
           <ChevronDownIcon
@@ -467,6 +509,7 @@ function MenuAnchor({
           <span className="mt-0.5 block text-[13px] text-foreground/50">{link.description}</span>
         ) : null}
       </span>
+      {link.external ? <NewWindowHint /> : null}
     </a>
   );
 }
@@ -478,7 +521,7 @@ function MobileMenuButton({ isOpen, onToggle }: { isOpen: boolean; onToggle: () 
       className="relative flex size-9 items-center justify-center rounded-full text-foreground transition-colors hover:bg-foreground/[0.08] md:hidden"
       aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
       aria-expanded={isOpen}
-      aria-controls="mobile-menu"
+      aria-controls={isOpen ? 'mobile-menu' : undefined}
       onClick={onToggle}
     >
       <span
@@ -508,11 +551,18 @@ function MobileLinkGroup({
   onNavigate: () => void;
   leading?: ReactNode;
 }) {
+  const labelId = useId();
+
   return (
     <div>
-      <p className="px-1 text-xs font-medium tracking-wide text-foreground/40 uppercase">{label}</p>
+      <p
+        id={labelId}
+        className="px-1 text-xs font-medium tracking-wide text-foreground/40 uppercase"
+      >
+        {label}
+      </p>
       {leading}
-      <ul className="mt-2 flex flex-col">
+      <ul aria-labelledby={labelId} className="mt-2 flex flex-col">
         {links.map((link) => (
           <li key={link.label}>
             <MenuAnchor
@@ -541,20 +591,7 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
         {NAV_ITEMS.map((item) =>
           'items' in item ? (
             <li key={item.label}>
-              <p className="px-1 text-xs font-medium tracking-wide text-foreground/40 uppercase">
-                {item.label}
-              </p>
-              <ul className="mt-2 flex flex-col">
-                {item.items.map((link) => (
-                  <li key={link.label}>
-                    <MenuAnchor
-                      link={link}
-                      onNavigate={onNavigate}
-                      className="block rounded-lg px-1 py-2.5 hover:bg-foreground/[0.06]"
-                    />
-                  </li>
-                ))}
-              </ul>
+              <MobileLinkGroup label={item.label} links={item.items} onNavigate={onNavigate} />
             </li>
           ) : (
             <li key={item.label}>
@@ -565,6 +602,7 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
                 className="block rounded-lg px-1 py-1 text-lg text-foreground/90 hover:text-foreground"
               >
                 {item.label}
+                {item.external ? <NewWindowHint /> : null}
               </a>
             </li>
           ),

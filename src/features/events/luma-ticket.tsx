@@ -16,7 +16,7 @@ export function LumaTicket({ href, image }: { href: string; image: EventImage })
         <Image
           src={image.src}
           alt={image.alt}
-          sizes="(min-width: 768px) 28rem, 100vw"
+          sizes="(min-width: 31.5rem) 26.5rem, calc(100vw - 4rem)"
           preload
           quality={image.quality}
           className="h-auto w-full"

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 
 import { LetterSweep } from '@/components/ui/letter-sweep';
@@ -30,12 +30,14 @@ export function SpaceXSIIntro({ onReveal, onDone }: { onReveal: () => void; onDo
   const stageRef = useRef<HTMLDivElement>(null);
   const hasFinished = useRef(false);
   const lingerTimer = useRef(0);
+  const reveal = useEffectEvent(onReveal);
+  const done = useEffectEvent(onDone);
 
-  const finish = useCallback(() => {
+  const finish = () => {
     if (hasFinished.current) return;
     hasFinished.current = true;
     setPhase('leaving');
-  }, []);
+  };
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -60,18 +62,18 @@ export function SpaceXSIIntro({ onReveal, onDone }: { onReveal: () => void; onDo
       const timer = window.setTimeout(() => {
         setMorph(morphOnto(stageRef.current, document.querySelector('[data-intro-target]')));
         setPhase('exiting');
-        onReveal();
+        reveal();
       }, WORDMARK_HOLD_MS);
       return () => window.clearTimeout(timer);
     }
-    const timer = window.setTimeout(onDone, EXIT_MS);
+    const timer = window.setTimeout(done, EXIT_MS);
     return () => window.clearTimeout(timer);
-  }, [phase, onReveal, onDone]);
+  }, [phase]);
 
   const showSweep = isArmed && (phase === 'intro' || phase === 'leaving');
-  const settle = useCallback(() => {
+  const settle = () => {
     lingerTimer.current = window.setTimeout(finish, SWEEP_LINGER_MS);
-  }, [finish]);
+  };
   useEffect(() => () => window.clearTimeout(lingerTimer.current), []);
   const showWordmark = phase !== 'intro';
   const isExiting = phase === 'exiting';

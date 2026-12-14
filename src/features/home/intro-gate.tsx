@@ -1,14 +1,11 @@
 'use client';
 
-import { createContext, use, useCallback, useState } from 'react';
-import type { ReactNode } from 'react';
+import { createContext, use } from 'react';
 
-import { usePrefersReducedMotion } from '@/lib/motion';
-
-import { SpaceXSIIntro } from './spacexsi-intro';
-
-type Stage = 'intro' | 'revealing' | 'done';
-
+/**
+ * Lives apart from the intro animation so the navbar can read "has the intro finished?"
+ * without pulling the sampled wordmark frames into every page.
+ */
 const RevealedContext = createContext(true);
 const FinishedContext = createContext(true);
 
@@ -22,27 +19,7 @@ export function useIntroFinished() {
   return use(FinishedContext);
 }
 
-export function IntroGate({ children }: { children: ReactNode }) {
-  const reduceMotion = usePrefersReducedMotion();
-  const [stage, setStage] = useState<Stage>('intro');
-
-  const reveal = useCallback(() => setStage('revealing'), []);
-  const finish = useCallback(() => setStage('done'), []);
-
-  const revealed = reduceMotion || stage !== 'intro';
-  const finished = reduceMotion || stage === 'done';
-  const showIntro = !reduceMotion && stage !== 'done';
-  const dataIntro =
-    reduceMotion || stage === 'done' ? 'done' : stage === 'intro' ? 'pending' : 'revealing';
-
-  return (
-    <RevealedContext value={revealed}>
-      <FinishedContext value={finished}>
-        <div className="flex min-h-dvh flex-1 flex-col" data-intro={dataIntro}>
-          {children}
-        </div>
-        {showIntro ? <SpaceXSIIntro onReveal={reveal} onDone={finish} /> : null}
-      </FinishedContext>
-    </RevealedContext>
-  );
-}
+export const introGateContext = {
+  Revealed: RevealedContext,
+  Finished: FinishedContext,
+};
