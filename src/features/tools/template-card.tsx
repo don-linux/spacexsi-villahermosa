@@ -114,9 +114,7 @@ function FlipCard({
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-foreground/70">
-            {template.description}
-          </p>
+          <p className="mt-5 text-sm leading-relaxed text-foreground/70">{template.description}</p>
 
           <ChipGroups template={template} />
 
