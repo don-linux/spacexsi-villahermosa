@@ -1,4 +1,4 @@
-import type { UpcomingMeetup } from '../types';
+import type { PastEvent } from '../types';
 import coverLuma from './promo/cover-luma.png';
 
 export const grokBotParaPadresVillahermosa = {
@@ -24,4 +24,5 @@ export const grokBotParaPadresVillahermosa = {
       quality: 90,
     },
   ],
-} satisfies UpcomingMeetup;
+  photos: [],
+} satisfies PastEvent;
