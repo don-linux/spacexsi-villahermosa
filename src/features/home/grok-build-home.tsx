@@ -10,10 +10,10 @@ function pause(video: HTMLVideoElement | null) {
 }
 
 /**
- * Homepage section for Cursor meetups. The wordmark sits in the heading, like the Grok Bot
+ * Homepage section for Grok Build meetups. The wordmark sits in the heading, like the Grok Bot
  * cradle. The official header clip loops on its own while the section is on screen.
  */
-export function CursorHome() {
+export function GrokBuildHome() {
   const theme = useResolvedTheme();
   const reduceMotion = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -104,25 +104,25 @@ export function CursorHome() {
   return (
     <section
       ref={sectionRef}
-      aria-labelledby="cursor-home"
+      aria-labelledby="grok-build-home"
       className="px-5 pt-8 pb-28 md:px-6 md:pt-12"
     >
       <header className="mx-auto max-w-2xl text-center">
-        <h2 id="cursor-home" className="page-title text-3xl text-foreground md:text-4xl">
+        <h2 id="grok-build-home" className="page-title text-3xl text-foreground md:text-4xl">
           Le prestamos el teclado a{' '}
-          <span className="cursor-home-wordmark">
+          <span className="grok-build-home-wordmark">
             <img
-              src="/brand/cursor/wordmark-dark.svg"
-              alt="Cursor"
-              width={1655}
-              height={279}
+              src="/brand/grok-build/wordmark-white.svg"
+              alt="Grok Build"
+              width={868}
+              height={141}
               className="theme-dark-only"
             />
             <img
-              src="/brand/cursor/wordmark-light.svg"
-              alt="Cursor"
-              width={1655}
-              height={279}
+              src="/brand/grok-build/wordmark-black.svg"
+              alt="Grok Build"
+              width={868}
+              height={141}
               className="theme-light-only"
             />
           </span>
@@ -132,11 +132,11 @@ export function CursorHome() {
           ideas junto con la comunidad.
         </p>
       </header>
-      <div aria-hidden className="cursor-home-cube mx-auto mt-10 md:mt-14">
+      <div aria-hidden className="grok-build-home-cube mx-auto mt-10 md:mt-14">
         <video
           ref={darkVideoRef}
           className="theme-dark-only"
-          src="/brand/cursor/logo-dark-theme.webm"
+          src="/brand/grok-build/logo-dark-theme.webm"
           muted
           playsInline
           loop
@@ -145,7 +145,7 @@ export function CursorHome() {
         <video
           ref={lightVideoRef}
           className="theme-light-only"
-          src="/brand/cursor/logo-light-theme.webm"
+          src="/brand/grok-build/logo-light-theme.webm"
           muted
           playsInline
           loop

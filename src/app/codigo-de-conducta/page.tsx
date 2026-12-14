@@ -210,15 +210,15 @@ function BrandLockup() {
         <img
           src="/brand/spacexsi/spacexsi-wordmark-white-transparent.svg"
           alt="SpaceXSI"
-          width={147}
-          height={19}
+          width={482}
+          height={59}
           className="theme-dark-only h-7 w-auto sm:h-9"
         />
         <img
           src="/brand/spacexsi/spacexsi-wordmark-black-transparent.svg"
           alt="SpaceXSI"
-          width={147}
-          height={19}
+          width={482}
+          height={59}
           className="theme-light-only h-7 w-auto sm:h-9"
         />
       </span>

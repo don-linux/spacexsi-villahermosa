@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 const PLAYLIST_URL = 'https://open.spotify.com/playlist/1H7LmDUU8sSoSsy8amnBNY';
-const FRAME_ID = 'cursor-playlist-frame';
+const FRAME_ID = 'grok-build-playlist-frame';
 const EMBED_ALLOW = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
 
 type PlaybackUpdate = {
@@ -68,7 +68,7 @@ function ensureController(host: HTMLElement) {
               { url: PLAYLIST_URL, width: 80, height: 80 },
               (controller) => {
                 const iframe = host.tagName === 'IFRAME' ? host : host.querySelector('iframe');
-                const frame = iframe ?? document.querySelector('.cursor-playlist > iframe');
+                const frame = iframe ?? document.querySelector('.grok-build-playlist > iframe');
                 if (frame instanceof HTMLIFrameElement) {
                   frame.id = FRAME_ID;
                   frame.allow = EMBED_ALLOW;
@@ -100,7 +100,7 @@ function bindPlayback(controller: EmbedController, onUpdate: (event: PlaybackUpd
   };
 }
 
-export function CursorPlaylist() {
+export function GrokBuildPlaylist() {
   const hostRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<EmbedController | null>(null);
   const playingRef = useRef(false);
@@ -155,48 +155,48 @@ export function CursorPlaylist() {
 
   return (
     <div
-      className={cn('cursor-playlist', playing && 'is-playing')}
+      className={cn('grok-build-playlist', playing && 'is-playing')}
       onPointerEnter={arm}
       onFocus={arm}
     >
-      <div ref={hostRef} className="cursor-playlist-embed" inert aria-hidden />
-      <div className="cursor-playlist-pill">
+      <div ref={hostRef} className="grok-build-playlist-embed" inert aria-hidden />
+      <div className="grok-build-playlist-pill">
         <button
           type="button"
-          className="cursor-playlist-play"
+          className="grok-build-playlist-play"
           aria-pressed={playing}
-          aria-label={playing ? 'Pausar la playlist oficial de Cursor' : undefined}
+          aria-label={playing ? 'Pausar la playlist oficial de Grok Build' : undefined}
           onClick={toggle}
         >
-          <span className="cursor-playlist-spin" aria-hidden>
+          <span className="grok-build-playlist-spin" aria-hidden>
             <img
-              src="/brand/cursor/cube-2d-dark.svg"
+              src="/brand/grok-build/cube-2d-dark.svg"
               alt=""
               width={18}
               height={21}
               className="theme-dark-only"
             />
             <img
-              src="/brand/cursor/cube-2d-light.svg"
+              src="/brand/grok-build/cube-2d-light.svg"
               alt=""
               width={18}
               height={21}
               className="theme-light-only"
             />
           </span>
-          <span className="cursor-playlist-label">
+          <span className="grok-build-playlist-label">
             <span>Escucha la playlist oficial de</span>
-            <span className="cursor-playlist-cursor-word">
+            <span className="grok-build-playlist-wordmark">
               <img
-                src="/brand/cursor/wordmark-dark.svg"
-                alt="Cursor"
+                src="/brand/grok-build/wordmark-white.svg"
+                alt="Grok Build"
                 width={89}
                 height={15}
                 className="theme-dark-only"
               />
               <img
-                src="/brand/cursor/wordmark-light.svg"
-                alt="Cursor"
+                src="/brand/grok-build/wordmark-black.svg"
+                alt="Grok Build"
                 width={89}
                 height={15}
                 className="theme-light-only"
@@ -205,7 +205,7 @@ export function CursorPlaylist() {
           </span>
         </button>
         <a
-          className="cursor-playlist-spotify"
+          className="grok-build-playlist-spotify"
           href={PLAYLIST_URL}
           target="_blank"
           rel="noopener noreferrer"

@@ -16,8 +16,8 @@ let navMarkPlayed = false;
 
 /** Rendered height of the X mark in the navbar, in px. */
 const MARK_HEIGHT = 20;
-/** `spacexsi-symbol-*-transparent.svg` viewBox is 2176×831. */
-const MARK_WIDTH = (MARK_HEIGHT * 2176) / 831;
+/** `spacexsi-symbol-*-transparent.svg` viewBox is ~256.447×97.760. */
+const MARK_WIDTH = (MARK_HEIGHT * 256.447) / 97.76;
 
 /**
  * Masks from the SpaceXSI navbar. Each clip is a piece of the X. A panel the color of the page
@@ -102,15 +102,15 @@ function Mark() {
       <img
         src="/brand/spacexsi/spacexsi-symbol-white-transparent.svg"
         alt=""
-        width={2176}
-        height={831}
+        width={256}
+        height={98}
         className="theme-dark-only block h-full w-full"
       />
       <img
         src="/brand/spacexsi/spacexsi-symbol-black-transparent.svg"
         alt=""
-        width={2176}
-        height={831}
+        width={256}
+        height={98}
         className="theme-light-only block h-full w-full"
       />
     </span>

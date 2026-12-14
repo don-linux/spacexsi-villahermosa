@@ -7,14 +7,11 @@ export const alt = 'SpaceXSI Villahermosa';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-/** Same ratio as the wordmark viewBox (`147 / 19`). */
+/** Same ratio as the wordmark viewBox (`481.733 / 58.662`). */
 const WORDMARK_WIDTH = 860;
-const WORDMARK_HEIGHT = Math.round((WORDMARK_WIDTH * 19) / 147);
-/**
- * The SVG box is wider than its ink. This matches `--wordmark-ink-shift` in
- * `globals.css` so the letters, not the box, sit on the center of the card.
- */
-const INK_SHIFT = Math.round(WORDMARK_WIDTH * 0.085);
+const WORDMARK_HEIGHT = Math.round((WORDMARK_WIDTH * 58.662) / 481.733);
+/** Official cropped wordmark ink is centered; keep for parity with `--wordmark-ink-shift`. */
+const INK_SHIFT = 0;
 
 const displayFont = await readFile(
   join(process.cwd(), 'src/app/fonts/UniversalSans-Display-Regular.ttf'),

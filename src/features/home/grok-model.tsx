@@ -1,7 +1,7 @@
 /**
  * Homepage section for the Grok model. The official wordmark replaces the word "Grok"
  * in the heading, the same way the other homepage sections carry their names.
- * xAI names the files by ink: Light is white, Dark is #0A0A0A.
+ * Package files: white ink for dark UI, black ink for light UI.
  */
 export function GrokModel() {
   return (
@@ -11,17 +11,17 @@ export function GrokModel() {
           La Super Inteligencia en un solo modelo, eso es{' '}
           <span className="grok-model-wordmark">
             <img
-              src="/brand/grok/Grok_Wordmark_Light.svg"
+              src="/brand/grok/wordmark-white.svg"
               alt="Grok"
-              width={1024}
-              height={400}
+              width={325}
+              height={141}
               className="theme-dark-only"
             />
             <img
-              src="/brand/grok/Grok_Wordmark_Dark.svg"
+              src="/brand/grok/wordmark-black.svg"
               alt="Grok"
-              width={1024}
-              height={400}
+              width={325}
+              height={141}
               className="theme-light-only"
             />
           </span>
@@ -33,17 +33,17 @@ export function GrokModel() {
       </header>
       <div aria-hidden className="grok-model-mark mx-auto mt-10 md:mt-14">
         <img
-          src="/brand/grok/Grok_Logomark_Light.svg"
+          src="/brand/grok/mark-white.svg"
           alt=""
-          width={1024}
-          height={1024}
+          width={145}
+          height={141}
           className="theme-dark-only"
         />
         <img
-          src="/brand/grok/Grok_Logomark_Dark.svg"
+          src="/brand/grok/mark-black.svg"
           alt=""
-          width={1024}
-          height={1024}
+          width={145}
+          height={141}
           className="theme-light-only"
         />
       </div>

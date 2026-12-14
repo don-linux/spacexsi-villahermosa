@@ -299,15 +299,15 @@ export function CreditsWall({ claim, lumaUrl }: { claim: Claim | null; lumaUrl: 
         <img
           src="/brand/spacexsi/spacexsi-wordmark-white-transparent.svg"
           alt="SpaceXSI"
-          width={147}
-          height={19}
+          width={482}
+          height={59}
           className={cn('theme-dark-only', styles.spacexsi)}
         />
         <img
           src="/brand/spacexsi/spacexsi-wordmark-black-transparent.svg"
           alt="SpaceXSI"
-          width={147}
-          height={19}
+          width={482}
+          height={59}
           className={cn('theme-light-only', styles.spacexsi)}
         />
       </footer>

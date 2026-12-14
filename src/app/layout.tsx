@@ -2,7 +2,7 @@ import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 
-import { CursorPlaylist } from '@/components/layout/cursor-playlist';
+import { GrokBuildPlaylist } from '@/components/layout/grok-build-playlist';
 import { Providers } from '@/components/providers';
 import { cn } from '@/lib/utils';
 
@@ -69,7 +69,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         </noscript>
         <Providers>
           {children}
-          <CursorPlaylist />
+          <GrokBuildPlaylist />
         </Providers>
         <Analytics />
       </body>

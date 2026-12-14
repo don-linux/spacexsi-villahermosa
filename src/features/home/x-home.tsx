@@ -3,7 +3,7 @@ import type { SVGProps } from 'react';
 import { GrokBotWordmark } from '@/components/ui/grok-bot-wordmark';
 import { Pill } from '@/components/ui/pill';
 
-type AccountLogoKind = 'donlinux' | 'grok-bot' | 'cursor' | 'grok' | 'grok-mark' | 'x';
+type AccountLogoKind = 'donlinux' | 'spacexsi' | 'grok-bot' | 'grok' | 'grok-build' | 'x';
 
 type Account = {
   handle: string;
@@ -12,10 +12,10 @@ type Account = {
 
 const ACCOUNTS: Account[] = [
   { handle: 'donlinuxdev', logo: 'donlinux' },
+  { handle: 'SpaceXSI', logo: 'spacexsi' },
   { handle: 'bot', logo: 'grok-bot' },
-  { handle: 'cursor_ai', logo: 'cursor' },
   { handle: 'grok', logo: 'grok' },
-  { handle: 'build', logo: 'grok-mark' },
+  { handle: 'build', logo: 'grok-build' },
   { handle: 'X', logo: 'x' },
 ];
 
@@ -84,33 +84,33 @@ function AccountLogo({ kind }: { kind: AccountLogoKind }) {
           height={98}
         />
       );
-    case 'grok-bot':
-      return <GrokBotWordmark aria-hidden />;
-    case 'cursor':
+    case 'spacexsi':
       return (
         <ThemeWordmark
-          onDark="/brand/cursor/wordmark-dark.svg"
-          onLight="/brand/cursor/wordmark-light.svg"
-          width={1655}
-          height={279}
+          onDark="/brand/spacexsi/spacexsi-wordmark-white-transparent.svg"
+          onLight="/brand/spacexsi/spacexsi-wordmark-black-transparent.svg"
+          width={482}
+          height={59}
         />
       );
+    case 'grok-bot':
+      return <GrokBotWordmark aria-hidden />;
     case 'grok':
       return (
         <ThemeWordmark
-          onDark="/brand/grok/Grok_Wordmark_Light.svg"
-          onLight="/brand/grok/Grok_Wordmark_Dark.svg"
-          width={1024}
-          height={400}
+          onDark="/brand/grok/wordmark-white.svg"
+          onLight="/brand/grok/wordmark-black.svg"
+          width={325}
+          height={141}
         />
       );
-    case 'grok-mark':
+    case 'grok-build':
       return (
         <ThemeWordmark
-          onDark="/brand/grok/Grok_Logomark_Light.svg"
-          onLight="/brand/grok/Grok_Logomark_Dark.svg"
-          width={1024}
-          height={1024}
+          onDark="/brand/grok-build/wordmark-white.svg"
+          onLight="/brand/grok-build/wordmark-black.svg"
+          width={868}
+          height={141}
         />
       );
     case 'x':

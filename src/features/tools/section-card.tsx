@@ -36,7 +36,7 @@ export function SectionCard({
         <GrokBotWordmark
           aria-hidden
           className={cn(
-            'block aspect-[317.7/60.94] w-auto max-w-full self-start',
+            'block aspect-[426.64/119] w-auto max-w-full self-start',
             list ? 'h-8 sm:h-7' : 'h-9',
           )}
         />

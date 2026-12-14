@@ -10,12 +10,10 @@
   --surface-shadow: rgb(0 0 0 / 0.7);
   --pill-solid-hover: #e4e4e4;
   /*
-   * The SpaceXSI wordmark is centered by its box, but its ink is not: the stroke of the X stretches
-   * the box to the right while the letters stay on the left, so the ink's center of mass sits 8.47%
-   * of the width left of the box center. Pushing the box right by this share of its own width
-   * (`translate: var(--wordmark-ink-shift) 0`) puts the ink on the axis.
+   * Official SpaceXSI wordmark ink is centered in its cropped viewBox. Keep the token so consumers
+   * can still opt into a shift if a future asset needs it (`translate: var(--wordmark-ink-shift) 0`).
    */
-  --wordmark-ink-shift: 8.5%;
+  --wordmark-ink-shift: 0%;
   color-scheme: dark;
 }
 
@@ -71,7 +69,7 @@ html:has([data-intro='pending']) {
 
 .spacexsi-stage {
   width: clamp(240px, 54vw, 640px);
-  aspect-ratio: 147 / 19;
+  aspect-ratio: 481.733 / 58.662;
   /* Same ink shift as the hero, so the mark that fades in sits on the sweep instead of left of it. */
   translate: var(--wordmark-ink-shift) 0;
   transition:
@@ -249,13 +247,13 @@ html:has([data-intro='pending']) {
   }
 
   /*
-   * The intro glides onto this lockup. Same aspect as the wordmark viewBox. The shift centers the
-   * ink, not the box, and the 85% cap keeps the tip of the X off the viewport edge on phones.
+   * The intro glides onto this lockup. Same aspect as the wordmark viewBox
+   * (`481.733 × 58.662`). The 85% cap keeps the tip of the X off the viewport edge on phones.
    */
   .hero-wordmark {
     position: relative;
     width: min(85%, 34rem);
-    aspect-ratio: 147 / 19;
+    aspect-ratio: 481.733 / 58.662;
     translate: var(--wordmark-ink-shift) 0;
   }
 
@@ -271,33 +269,33 @@ html:has([data-intro='pending']) {
     display: inline-block;
     height: 1.08em;
     width: auto;
-    aspect-ratio: 317.7 / 60.94;
+    aspect-ratio: 426.64 / 119;
     margin-inline: 0.16em 0;
     vertical-align: -0.16em;
   }
 
-  /* Replaces the word "Cursor" inside the homepage heading. */
-  .cursor-home-wordmark {
+  /* Replaces the words "Grok Build" inside the homepage heading. */
+  .grok-build-home-wordmark {
     display: inline-block;
     height: 1.08em;
     width: auto;
-    aspect-ratio: 1655.29 / 278.83;
+    aspect-ratio: 868.42 / 141;
     margin-inline: 0.16em 0;
     vertical-align: -0.16em;
   }
 
-  .cursor-home-wordmark img {
+  .grok-build-home-wordmark img {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  /* Replaces the word "Grok" inside the model heading. The file's viewBox is 1024×400. */
+  /* Replaces the word "Grok" inside the model heading. Package viewBox is ~324.7×141. */
   .grok-model-wordmark {
     display: inline-block;
     height: 0.92em;
     width: auto;
-    aspect-ratio: 1024 / 400;
+    aspect-ratio: 324.7 / 141;
     margin-inline: 0.12em 0;
     vertical-align: -0.12em;
   }
@@ -372,14 +370,19 @@ html:has([data-intro='pending']) {
     max-width: 100%;
   }
 
-  /* The Grok file's viewBox has padding above the letters. */
-  .x-home-logo img[src*='Grok_Wordmark'] {
+  /* Grok wordmark viewBox is taller relative to its letters than other marks. */
+  .x-home-logo img[src*='/brand/grok/wordmark-'] {
     height: 2.15rem;
   }
 
-  /* Square Grok mark for @build. Same slot height as the X symbol. */
-  .x-home-logo img[src*='Grok_Logomark'] {
-    height: 2.75rem;
+  /* Grok Build wordmark for @build — wider lockup, keep slot height with the other logos. */
+  .x-home-logo img[src*='/brand/grok-build/wordmark-'] {
+    height: 1.7rem;
+  }
+
+  /* SpaceXSI wordmark is much wider than it is tall (481.733×58.662). */
+  .x-home-logo img[src*='/brand/spacexsi/spacexsi-wordmark-'] {
+    height: 1.35rem;
   }
 
   .x-home-logo .x-home-logo-x {
@@ -527,13 +530,13 @@ html:has([data-intro='pending']) {
 
 /* Playlist control. Hidden through the intro; the cube spins only while Spotify reports audio. */
 
-body:has([data-intro='pending']) .cursor-playlist,
-body:has([data-intro='revealing']) .cursor-playlist {
+body:has([data-intro='pending']) .grok-build-playlist,
+body:has([data-intro='revealing']) .grok-build-playlist {
   visibility: hidden;
   pointer-events: none;
 }
 
-.cursor-playlist {
+.grok-build-playlist {
   position: fixed;
   right: 1rem;
   bottom: 1rem;
@@ -541,8 +544,8 @@ body:has([data-intro='revealing']) .cursor-playlist {
 }
 
 /* The embed API replaces the host with an iframe, so both need to stay out of the layout. */
-.cursor-playlist-embed,
-.cursor-playlist > iframe {
+.grok-build-playlist-embed,
+.grok-build-playlist > iframe {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -552,7 +555,7 @@ body:has([data-intro='revealing']) .cursor-playlist {
   border: 0;
 }
 
-.cursor-playlist-pill {
+.grok-build-playlist-pill {
   display: flex;
   align-items: center;
   box-sizing: border-box;
@@ -570,12 +573,12 @@ body:has([data-intro='revealing']) .cursor-playlist {
   transition: max-width 280ms ease;
 }
 
-.cursor-playlist-pill:hover,
-.cursor-playlist-pill:focus-within {
+.grok-build-playlist-pill:hover,
+.grok-build-playlist-pill:focus-within {
   max-width: 42rem;
 }
 
-.cursor-playlist-play {
+.grok-build-playlist-play {
   display: flex;
   align-items: center;
   height: 100%;
@@ -586,13 +589,13 @@ body:has([data-intro='revealing']) .cursor-playlist {
   cursor: pointer;
 }
 
-.cursor-playlist-play:focus-visible,
-.cursor-playlist-spotify:focus-visible {
+.grok-build-playlist-play:focus-visible,
+.grok-build-playlist-spotify:focus-visible {
   outline: 2px solid color-mix(in oklab, var(--foreground) 45%, transparent);
   outline-offset: 3px;
 }
 
-.cursor-playlist-spin {
+.grok-build-playlist-spin {
   display: grid;
   flex: none;
   place-items: center;
@@ -601,30 +604,30 @@ body:has([data-intro='revealing']) .cursor-playlist {
   height: calc(2.25rem * 1.15 - 2px);
 }
 
-.cursor-playlist-spin img {
+.grok-build-playlist-spin img {
   display: block;
   width: auto;
   height: calc(1.125rem * 1.15);
 }
 
-.cursor-playlist.is-playing .cursor-playlist-spin {
-  animation: cursor-playlist-spin 2.4s linear infinite;
+.grok-build-playlist.is-playing .grok-build-playlist-spin {
+  animation: grok-build-playlist-spin 2.4s linear infinite;
 }
 
-@keyframes cursor-playlist-spin {
+@keyframes grok-build-playlist-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 /* Display size of the header clip (498×544, sample aspect 497:498). */
-.cursor-home-cube {
+.grok-build-home-cube {
   position: relative;
   width: 11rem;
   aspect-ratio: 497 / 544;
 }
 
-.cursor-home-cube video {
+.grok-build-home-cube video {
   position: absolute;
   inset: 0;
   display: block;
@@ -633,11 +636,11 @@ body:has([data-intro='revealing']) .cursor-playlist {
   object-fit: contain;
 }
 
-/* Official Grok logomark, square viewBox 1024×1024. */
+/* Official Grok mark, package viewBox ~144.5×141. */
 .grok-model-mark {
   position: relative;
   width: 8.5rem;
-  aspect-ratio: 1;
+  aspect-ratio: 144.5 / 141;
 }
 
 .grok-model-mark img {
@@ -648,20 +651,20 @@ body:has([data-intro='revealing']) .cursor-playlist {
   height: 100%;
 }
 
-.cursor-playlist-label,
-.cursor-playlist-spotify {
+.grok-build-playlist-label,
+.grok-build-playlist-spotify {
   opacity: 0;
   transition: opacity 180ms ease;
 }
 
-.cursor-playlist-pill:hover .cursor-playlist-label,
-.cursor-playlist-pill:hover .cursor-playlist-spotify,
-.cursor-playlist-pill:focus-within .cursor-playlist-label,
-.cursor-playlist-pill:focus-within .cursor-playlist-spotify {
+.grok-build-playlist-pill:hover .grok-build-playlist-label,
+.grok-build-playlist-pill:hover .grok-build-playlist-spotify,
+.grok-build-playlist-pill:focus-within .grok-build-playlist-label,
+.grok-build-playlist-pill:focus-within .grok-build-playlist-spotify {
   opacity: 1;
 }
 
-.cursor-playlist-label {
+.grok-build-playlist-label {
   display: flex;
   flex: none;
   align-items: center;
@@ -670,19 +673,19 @@ body:has([data-intro='revealing']) .cursor-playlist {
   white-space: nowrap;
 }
 
-.cursor-playlist-cursor-word {
+.grok-build-playlist-wordmark {
   display: flex;
   flex: none;
   align-items: center;
 }
 
-.cursor-playlist-cursor-word img {
+.grok-build-playlist-wordmark img {
   display: block;
   width: auto;
   height: 0.95em;
 }
 
-.cursor-playlist-spotify {
+.grok-build-playlist-spotify {
   display: flex;
   flex: none;
   align-items: center;
@@ -694,7 +697,7 @@ body:has([data-intro='revealing']) .cursor-playlist {
   text-decoration: none;
 }
 
-.cursor-playlist-spotify img {
+.grok-build-playlist-spotify img {
   display: block;
   flex: none;
   width: auto;
@@ -770,7 +773,7 @@ body:has([data-intro='revealing']) .cursor-playlist {
   .mobile-menu,
   [data-intro='revealing'] .reveal,
   [data-intro='done'] .reveal,
-  .cursor-playlist.is-playing .cursor-playlist-spin {
+  .grok-build-playlist.is-playing .grok-build-playlist-spin {
     animation: none;
   }
 
@@ -781,9 +784,9 @@ body:has([data-intro='revealing']) .cursor-playlist {
   }
 
   .luma-ticket-poster,
-  .cursor-playlist-pill,
-  .cursor-playlist-label,
-  .cursor-playlist-spotify {
+  .grok-build-playlist-pill,
+  .grok-build-playlist-label,
+  .grok-build-playlist-spotify {
     transition: none;
   }
 
@@ -842,20 +845,20 @@ body:has([data-intro='revealing']) .cursor-playlist {
 }
 
 /* Fixed and always on screen: its own group keeps the groups above from covering it, and the old snapshot stays hidden so the two do not add up. */
-.cursor-playlist {
-  view-transition-name: cursor-playlist;
+.grok-build-playlist {
+  view-transition-name: grok-build-playlist;
 }
 
-::view-transition-group(cursor-playlist) {
+::view-transition-group(grok-build-playlist) {
   animation: none;
   z-index: 100;
 }
 
-::view-transition-old(cursor-playlist) {
+::view-transition-old(grok-build-playlist) {
   display: none;
 }
 
-::view-transition-new(cursor-playlist) {
+::view-transition-new(grok-build-playlist) {
   animation: none;
 }
 

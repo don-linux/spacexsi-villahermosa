@@ -26,9 +26,7 @@ En Next 16, `images.qualities` de `next.config.ts` tiene que incluir ese 90. Si 
 
 ## Wordmark de SpaceXSI
 
-El SVG de `public/brand/spacexsi/` se centra por su caja, pero su tinta no está centrada en ella: el trazo de la X estira la caja hacia la derecha y las letras quedan a la izquierda, con el centro de masa a 8.47% del ancho a la izquierda del eje.
-
-Donde el wordmark deba verse centrado, ponle `translate: var(--wordmark-ink-shift) 0` (el token está en `src/app/globals.css`). Ese porcentaje se resuelve contra el ancho de la propia caja, así que escala solo, y `translate` no pisa a `transform`. No edites los SVG: son el original de marca.
+El SVG oficial de `public/brand/spacexsi/` ya tiene la tinta centrada en su viewBox recortado (`481.733 × 58.662`). `--wordmark-ink-shift` en `src/app/globals.css` queda en `0%`; los consumidores siguen usando `translate: var(--wordmark-ink-shift) 0` por si un asset futuro necesita compensación. Ese porcentaje se resuelve contra el ancho de la propia caja, y `translate` no pisa a `transform`. No edites los SVG: son el original de marca.
 
 ## Next.js preferences
 

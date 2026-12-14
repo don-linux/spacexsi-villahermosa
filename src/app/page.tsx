@@ -1,7 +1,7 @@
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { BotCradle } from '@/features/home/bot-cradle';
-import { CursorHome } from '@/features/home/cursor-home';
+import { GrokBuildHome } from '@/features/home/grok-build-home';
 import { GrokModel } from '@/features/home/grok-model';
 import { Hero } from '@/features/home/hero';
 import { IntroGate } from '@/features/home/intro-gate';
@@ -17,7 +17,7 @@ export default function Home() {
           <Hero />
         </div>
         <BotCradle />
-        <CursorHome />
+        <GrokBuildHome />
         <GrokModel />
         <XHome />
       </main>
