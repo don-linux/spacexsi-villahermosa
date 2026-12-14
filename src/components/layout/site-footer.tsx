@@ -6,11 +6,8 @@ type FooterGroup = { title: string; links: string[] };
 
 // Placeholder links until the real sections exist; each column stacks one or two groups.
 const FOOTER_COLUMNS: FooterGroup[][] = [
-  [
-    { title: 'Comunidad', links: ['Sobre nosotros', 'Créditos', 'Código de conducta'] },
-    { title: 'Organizadores', links: ['Equipo', 'Voluntariado', 'Patrocinios'] },
-  ],
-  [{ title: 'Eventos', links: ['Próximos meetups', 'Eventos pasados', 'Calendario'] }],
+  [{ title: 'Comunidad', links: ['Créditos', 'Código de conducta'] }],
+  [{ title: 'Eventos', links: ['Próximos meetups', 'Eventos pasados'] }],
   [
     {
       title: 'Recursos',
@@ -19,51 +16,67 @@ const FOOTER_COLUMNS: FooterGroup[][] = [
     { title: 'Herramientas', links: ['Herramientas de la comunidad'] },
   ],
   [
-    { title: 'Únete', links: ['Discord', 'WhatsApp', 'Newsletter'] },
-    { title: 'Social', links: ['X', 'YouTube', 'Instagram'] },
+    {
+      title: 'Social',
+      links: ['X · @donlinuxdev', 'X · @SpaceXSI', 'X · @grok', 'Discord'],
+    },
+    {
+      title: 'Únete',
+      links: ['Comunidad global en Luma', 'Villahermosa en Luma', 'Comunidad global SpaceXSI'],
+    },
   ],
-  [{ title: 'Legal', links: ['Privacidad', 'Términos de uso', 'Contacto'] }],
 ];
 
 // The sections that already exist; every other link stays a placeholder.
 const FOOTER_HREFS: Record<string, string> = {
   Créditos: '/creditos',
+  'Código de conducta': '/codigo-de-conducta',
   'Próximos meetups': '/eventos/proximos',
   'Eventos pasados': '/eventos/pasados',
   'API de Grok': 'https://grok.com/product/api',
   'Documentacion de Grok': 'https://docs.grok.com/overview',
   'Novedades de SpaceXSI': 'https://spacexsi.com/news',
   'Herramientas de la comunidad': '/herramientas',
+  'X · @donlinuxdev': 'https://x.com/donlinuxdev',
+  'X · @SpaceXSI': 'https://x.com/spacexsi',
+  'X · @grok': 'https://x.com/grok',
+  Discord: 'https://discord.com/invite/kqCc86jM55',
+  'Comunidad global en Luma': 'https://luma.com/spacexsi-community',
+  'Villahermosa en Luma': 'https://luma.com/spacexsi-villahermosa',
+  'Comunidad global SpaceXSI': 'https://grok.com/community',
 };
 
 export function SiteFooter() {
   return (
     <footer className="relative isolate border-t border-foreground/[0.06]">
       <div className="footer-glow" aria-hidden />
-      <div className="reveal relative mx-auto grid w-full max-w-6xl gap-x-10 gap-y-12 px-5 pt-14 pb-10 md:px-6 lg:grid-cols-[13rem_1fr] lg:grid-rows-[auto_1fr]">
+      <div className="reveal relative mx-auto grid w-full max-w-6xl items-start gap-x-10 gap-y-12 px-5 pt-14 pb-10 md:px-6 lg:grid-cols-[auto_1fr]">
         <div className="flex flex-col gap-4">
-          <Link href="/" className="block w-fit rounded-sm outline-offset-4">
-            <img
-              src="/brand/spacexsi/spacexsi-wordmark-white-transparent.svg"
-              alt="SpaceXSI"
-              width={482}
-              height={59}
-              className="theme-dark-only h-4 w-auto"
-            />
-            <img
-              src="/brand/spacexsi/spacexsi-wordmark-black-transparent.svg"
-              alt="SpaceXSI"
-              width={482}
-              height={59}
-              className="theme-light-only h-4 w-auto"
-            />
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/" className="block w-fit rounded-sm outline-offset-4">
+              <img
+                src="/brand/spacexsi/spacexsi-wordmark-white-transparent.svg"
+                alt="SpaceXSI"
+                width={482}
+                height={59}
+                className="theme-dark-only h-[1.2rem] w-auto"
+              />
+              <img
+                src="/brand/spacexsi/spacexsi-wordmark-black-transparent.svg"
+                alt="SpaceXSI"
+                width={482}
+                height={59}
+                className="theme-light-only h-[1.2rem] w-auto"
+              />
+            </Link>
+            <ThemeToggle className="size-11 hover:bg-foreground/[0.08]" iconClassName="size-6" />
+          </div>
           <p className="text-[13px] text-foreground/50">© 2026 SpaceXSI Villahermosa</p>
         </div>
 
         <nav
           aria-label="Pie de página"
-          className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:grid-cols-5 lg:border-l lg:border-foreground/[0.06] lg:pl-10"
+          className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:border-l lg:border-foreground/[0.06] lg:pl-10"
         >
           {FOOTER_COLUMNS.map((groups) => (
             <div key={groups[0].title} className="flex flex-col gap-8">
@@ -92,10 +105,6 @@ export function SiteFooter() {
             </div>
           ))}
         </nav>
-
-        <div className="-ml-1.5 flex items-end">
-          <ThemeToggle />
-        </div>
       </div>
     </footer>
   );

@@ -74,6 +74,19 @@ export const COMMUNITY_TEMPLATES: CommunityTemplate[] = [
     plugins: [],
     look: { shape: 'galet', color: 'ambre', expression: 'neutre' },
   },
+  {
+    slug: 'bot-movie-maker',
+    section: 'plantillas-grok-bot',
+    name: 'Bot Movie Maker',
+    author: 'Fernando Diaz',
+    description:
+      'Estudio de video que lleva una idea de principio a fin: brief, guion, voz, animación, subtítulos, música, export y QC. Nada se gasta, publica ni borra sin permiso.',
+    href: 'https://grok.com/product/bot/8XzNHVUbsqLFmnOXgEL8x',
+    skills: [],
+    routines: [],
+    plugins: [],
+    look: { shape: 'squircle', color: 'bleu', expression: 'neutre' },
+  },
 ];
 
 export function templatesForSection(section: ToolSectionSlug): CommunityTemplate[] {

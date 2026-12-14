@@ -26,7 +26,12 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: 'Comunidad',
     items: [
-      { label: 'Sobre nosotros', description: 'Quiénes somos y qué hacemos', href: '#' },
+      {
+        label: 'Comunidad global SpaceXSI',
+        description: 'Meetups, cafés y hackathons en el mundo',
+        href: 'https://grok.com/community',
+        external: true,
+      },
       { label: 'Organizadores', description: 'El equipo detrás de los eventos', href: '#' },
       { label: 'Código de conducta', description: 'Cómo convivimos', href: '/codigo-de-conducta' },
     ],

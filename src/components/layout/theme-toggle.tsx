@@ -4,6 +4,7 @@ import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
 
 import { MoonIcon, SunIcon } from '@/components/ui/icons';
+import { cn } from '@/lib/utils';
 
 const STORAGE_KEY = 'theme';
 
@@ -49,7 +50,13 @@ function subscribe(onChange: () => void) {
 }
 
 /** Cycles dark, system and light like x.ai; the icon always shows the opposite of the theme on screen. */
-export function ThemeToggle() {
+export function ThemeToggle({
+  className,
+  iconClassName,
+}: {
+  className?: string;
+  iconClassName?: string;
+}) {
   const { setTheme } = useTheme();
   const preference = useSyncExternalStore(subscribe, readPreference, () => 'dark' as const);
   const next = NEXT[preference];
@@ -63,10 +70,13 @@ export function ThemeToggle() {
       }}
       aria-label={LABEL[next]}
       title={LABEL[next]}
-      className="flex size-7 items-center justify-center rounded-full text-foreground/40 transition-colors hover:text-foreground focus-visible:text-foreground"
+      className={cn(
+        'flex size-7 items-center justify-center rounded-full text-foreground/40 transition-colors hover:text-foreground focus-visible:text-foreground',
+        className,
+      )}
     >
-      <SunIcon className="theme-dark-only size-4" />
-      <MoonIcon className="theme-light-only size-4" />
+      <SunIcon className={cn('theme-dark-only size-4', iconClassName)} />
+      <MoonIcon className={cn('theme-light-only size-4', iconClassName)} />
     </button>
   );
 }
