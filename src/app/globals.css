@@ -72,6 +72,8 @@ html:has([data-intro='pending']) {
 .spacexsi-stage {
   width: clamp(240px, 54vw, 640px);
   aspect-ratio: 147 / 19;
+  /* Same ink shift as the hero, so the mark that fades in sits on the sweep instead of left of it. */
+  translate: var(--wordmark-ink-shift) 0;
   transition:
     transform 900ms cubic-bezier(0.65, 0, 0.25, 1),
     opacity 500ms ease;
