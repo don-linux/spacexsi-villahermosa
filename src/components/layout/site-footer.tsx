@@ -6,7 +6,7 @@ type FooterGroup = { title: string; links: string[] };
 
 // Placeholder links until the real sections exist; each column stacks one or two groups.
 const FOOTER_COLUMNS: FooterGroup[][] = [
-  [{ title: 'Comunidad', links: ['Créditos', 'Código de conducta'] }],
+  [{ title: 'Comunidad', links: ['Créditos', 'Organizadores', 'Código de conducta'] }],
   [{ title: 'Eventos', links: ['Próximos meetups', 'Eventos pasados'] }],
   [
     {
@@ -30,6 +30,7 @@ const FOOTER_COLUMNS: FooterGroup[][] = [
 // The sections that already exist; every other link stays a placeholder.
 const FOOTER_HREFS: Record<string, string> = {
   Créditos: '/creditos',
+  Organizadores: '/organizadores',
   'Código de conducta': '/codigo-de-conducta',
   'Próximos meetups': '/eventos/proximos',
   'Eventos pasados': '/eventos/pasados',

@@ -32,7 +32,11 @@ const NAV_ITEMS: NavItem[] = [
         href: 'https://grok.com/community',
         external: true,
       },
-      { label: 'Organizadores', description: 'El equipo detrás de los eventos', href: '#' },
+      {
+        label: 'Organizadores',
+        description: 'El equipo detrás de los eventos',
+        href: '/organizadores',
+      },
       { label: 'Código de conducta', description: 'Cómo convivimos', href: '/codigo-de-conducta' },
     ],
   },
@@ -51,6 +55,11 @@ const NAV_ITEMS: NavItem[] = [
     label: 'Recursos',
     items: [
       {
+        label: 'Herramientas de la comunidad',
+        description: 'Herramientas creadas por la comunidad para la comunidad',
+        href: '/herramientas',
+      },
+      {
         label: 'API de Grok',
         description: 'Modelos, precios y llaves',
         href: 'https://grok.com/product/api',
@@ -61,11 +70,6 @@ const NAV_ITEMS: NavItem[] = [
         description: 'Referencia oficial',
         href: 'https://docs.grok.com/overview',
         external: true,
-      },
-      {
-        label: 'Herramientas de la comunidad',
-        description: 'Herramientas creadas por la comunidad para la comunidad',
-        href: '/herramientas',
       },
     ],
   },

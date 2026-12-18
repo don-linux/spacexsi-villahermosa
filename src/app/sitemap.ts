@@ -11,6 +11,7 @@ import { absoluteUrl } from '@/lib/site';
 const STATIC_PATHS = [
   '/',
   '/codigo-de-conducta',
+  '/organizadores',
   '/creditos',
   '/herramientas',
   '/herramientas/plantillas-grok-bot',

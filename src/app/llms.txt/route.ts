@@ -31,6 +31,11 @@ export function GET() {
       '/codigo-de-conducta',
       'Normas de la comunidad SpaceXSI para una participación libre de acoso.',
     ),
+    link(
+      'Organizadores',
+      '/organizadores',
+      'Quien organiza los meetups de SpaceXSI en Villahermosa.',
+    ),
     link('Créditos', '/creditos', 'Canjea los créditos del meetup de Grok en Villahermosa.'),
     link(
       'Herramientas',
