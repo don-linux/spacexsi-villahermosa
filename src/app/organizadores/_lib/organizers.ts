@@ -39,7 +39,7 @@ export const ORGANIZE_NEXT = {
 export const organizers: Organizer[] = [
   {
     name: 'Fernando Diaz',
-    handle: 'donlinux',
+    handle: 'Don Linux',
     role: 'Organizo los meetups de SpaceXSI en Villahermosa. No es un comité: soy yo, la fecha y quien se anima a llegar.',
     portfolio: 'https://donlinux.dev',
     photo: { src: '/brand/fernando-diaz.jpg', width: 1660, height: 1982 },
