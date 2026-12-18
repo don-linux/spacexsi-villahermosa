@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 
-import { SiteFooter } from '@/components/layout/site-footer';
-import { SiteHeader } from '@/components/layout/site-header';
+import { SiteFrame } from '@/components/layout/site-frame';
 import { routeMeta } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -50,159 +49,152 @@ const ENFORCEMENT_LEVELS = [
 
 export default function CodigoDeConductaPage() {
   return (
-    <>
-      <SiteHeader />
-      <main className="flex-1">
-        <article className="mx-auto w-full max-w-3xl px-5 py-16 md:px-6 md:py-20">
-          <BrandLockup />
+    <SiteFrame>
+      <article className="mx-auto w-full max-w-3xl px-5 py-16 md:px-6 md:py-20">
+        <BrandLockup />
 
-          <h1 className="mt-10 text-center text-3xl font-semibold tracking-tight text-balance text-foreground md:text-4xl">
-            Código de conducta de la comunidad SpaceXSI
-          </h1>
+        <h1 className="mt-10 text-center text-3xl font-semibold tracking-tight text-balance text-foreground md:text-4xl">
+          Código de conducta de la comunidad SpaceXSI
+        </h1>
 
-          <section className="mt-14">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              Nuestro compromiso
-            </h2>
-            <div className="mt-4 space-y-4 text-[15px] leading-7 text-pretty text-foreground/80">
-              <p>
-                Como miembros, colaboradores y líderes, nos comprometemos a hacer de la
-                participación en nuestra comunidad una experiencia libre de acoso para todos,
-                independientemente de la edad, complexión física, discapacidad visible o invisible,
-                etnia, características sexuales, identidad y expresión de género, nivel de
-                experiencia, educación, estatus socioeconómico, nacionalidad, apariencia personal,
-                raza, casta, color, religión u orientación e identidad sexual.
-              </p>
-              <p>
-                Nos comprometemos a actuar e interactuar de manera que contribuyamos a una comunidad
-                abierta, acogedora, diversa, inclusiva y saludable.
-              </p>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              Nuestras normas
-            </h2>
-            <div className="mt-4 space-y-4 text-[15px] leading-7 text-pretty text-foreground/80">
-              <p>
-                Ejemplos de comportamiento que contribuyen a un entorno positivo para nuestra
-                comunidad incluyen:
-              </p>
-              <ul className="list-disc space-y-2 pl-5">
-                {POSITIVE_BEHAVIORS.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p>Ejemplos de comportamiento inaceptable incluyen:</p>
-              <ul className="list-disc space-y-2 pl-5">
-                <li>
-                  El uso de lenguaje o imágenes de contenido sexual, así como atención o
-                  insinuaciones sexuales de cualquier tipo
-                </li>
-                <li>
-                  El <em className="italic">trolleo</em>, los comentarios insultantes o despectivos
-                  y los ataques personales o políticos
-                </li>
-                <li>El acoso público o privado</li>
-                <li>
-                  La publicación de información privada de otras personas, como direcciones físicas
-                  o de correo electrónico, sin su permiso explícito
-                </li>
-                <li>
-                  Otras conductas que razonablemente puedan considerarse inapropiadas en un entorno
-                  profesional
-                </li>
-              </ul>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              Responsabilidades de aplicación
-            </h2>
-            <div className="mt-4 space-y-4 text-[15px] leading-7 text-pretty text-foreground/80">
-              <p>
-                Los líderes de la comunidad son responsables de aclarar y hacer cumplir nuestras
-                normas de comportamiento aceptable, y tomarán medidas correctivas adecuadas y justas
-                ante cualquier comportamiento que consideren inapropiado, amenazante, ofensivo o
-                perjudicial.
-              </p>
-              <p>
-                Los líderes de la comunidad tienen el derecho y la responsabilidad de eliminar,
-                editar o rechazar comentarios, <em className="italic">commits</em>, código,
-                ediciones en wikis, incidencias (<em className="italic">issues</em>) y otras
-                contribuciones que no se ajusten a este Código de conducta, y comunicarán las
-                razones de las decisiones de moderación cuando proceda.
-              </p>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">Alcance</h2>
-            <p className="mt-4 text-[15px] leading-7 text-pretty text-foreground/80">
-              Este Código de conducta se aplica en todos los espacios de la comunidad y también
-              cuando una persona representa oficialmente a la comunidad en espacios públicos.
-              Ejemplos de representación de nuestra comunidad incluyen el uso de una dirección de
-              correo electrónico oficial, la publicación a través de una cuenta oficial en redes
-              sociales o la actuación como representante designado en un evento en línea o
-              presencial.
+        <section className="mt-14">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">
+            Nuestro compromiso
+          </h2>
+          <div className="mt-4 space-y-4 text-[15px] leading-7 text-pretty text-foreground/80">
+            <p>
+              Como miembros, colaboradores y líderes, nos comprometemos a hacer de la participación
+              en nuestra comunidad una experiencia libre de acoso para todos, independientemente de
+              la edad, complexión física, discapacidad visible o invisible, etnia, características
+              sexuales, identidad y expresión de género, nivel de experiencia, educación, estatus
+              socioeconómico, nacionalidad, apariencia personal, raza, casta, color, religión u
+              orientación e identidad sexual.
             </p>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              Aplicación de normas
-            </h2>
-            <div className="mt-4 space-y-4 text-[15px] leading-7 text-pretty text-foreground/80">
-              <p>
-                Los casos de comportamiento abusivo, acoso o cualquier otra conducta inaceptable
-                pueden comunicarse a los líderes de la comunidad responsables de hacer cumplir las
-                normas a través de la dirección{' '}
-                <a
-                  href="mailto:blang@anysphere.co"
-                  className="text-foreground underline decoration-foreground/40 underline-offset-2 hover:decoration-foreground"
-                >
-                  blang@anysphere.co
-                </a>
-                . Todas las quejas se revisarán e investigarán de manera rápida e imparcial.
-              </p>
-              <p>
-                Todos los líderes de la comunidad están obligados a respetar la privacidad y la
-                seguridad de la persona que notifique cualquier incidente.
-              </p>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-xl font-semibold tracking-tight text-foreground">
-              Directrices para la aplicación de normas
-            </h2>
-            <p className="mt-4 text-[15px] leading-7 text-pretty text-foreground/80">
-              Los líderes de la comunidad seguirán estas directrices de impacto en la comunidad para
-              determinar las consecuencias de cualquier acción que consideren una infracción de este
-              Código de Conducta:
+            <p>
+              Nos comprometemos a actuar e interactuar de manera que contribuyamos a una comunidad
+              abierta, acogedora, diversa, inclusiva y saludable.
             </p>
-            <ol className="mt-6 list-decimal space-y-8 pl-5 text-[15px] leading-7 text-foreground/80">
-              {ENFORCEMENT_LEVELS.map((level) => (
-                <li key={level.title} className="text-pretty">
-                  <h3 className="text-base font-semibold text-foreground">{level.title}</h3>
-                  <p className="mt-2">
-                    <span className="font-semibold text-foreground">Impacto en la comunidad:</span>{' '}
-                    {level.impact}
-                  </p>
-                  <p className="mt-2">
-                    <span className="font-semibold text-foreground">Consecuencia:</span>{' '}
-                    {level.consequence}
-                  </p>
-                </li>
+          </div>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">Nuestras normas</h2>
+          <div className="mt-4 space-y-4 text-[15px] leading-7 text-pretty text-foreground/80">
+            <p>
+              Ejemplos de comportamiento que contribuyen a un entorno positivo para nuestra
+              comunidad incluyen:
+            </p>
+            <ul className="list-disc space-y-2 pl-5">
+              {POSITIVE_BEHAVIORS.map((item) => (
+                <li key={item}>{item}</li>
               ))}
-            </ol>
-          </section>
-        </article>
-      </main>
-      <SiteFooter />
-    </>
+            </ul>
+            <p>Ejemplos de comportamiento inaceptable incluyen:</p>
+            <ul className="list-disc space-y-2 pl-5">
+              <li>
+                El uso de lenguaje o imágenes de contenido sexual, así como atención o insinuaciones
+                sexuales de cualquier tipo
+              </li>
+              <li>
+                El <em className="italic">trolleo</em>, los comentarios insultantes o despectivos y
+                los ataques personales o políticos
+              </li>
+              <li>El acoso público o privado</li>
+              <li>
+                La publicación de información privada de otras personas, como direcciones físicas o
+                de correo electrónico, sin su permiso explícito
+              </li>
+              <li>
+                Otras conductas que razonablemente puedan considerarse inapropiadas en un entorno
+                profesional
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">
+            Responsabilidades de aplicación
+          </h2>
+          <div className="mt-4 space-y-4 text-[15px] leading-7 text-pretty text-foreground/80">
+            <p>
+              Los líderes de la comunidad son responsables de aclarar y hacer cumplir nuestras
+              normas de comportamiento aceptable, y tomarán medidas correctivas adecuadas y justas
+              ante cualquier comportamiento que consideren inapropiado, amenazante, ofensivo o
+              perjudicial.
+            </p>
+            <p>
+              Los líderes de la comunidad tienen el derecho y la responsabilidad de eliminar, editar
+              o rechazar comentarios, <em className="italic">commits</em>, código, ediciones en
+              wikis, incidencias (<em className="italic">issues</em>) y otras contribuciones que no
+              se ajusten a este Código de conducta, y comunicarán las razones de las decisiones de
+              moderación cuando proceda.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">Alcance</h2>
+          <p className="mt-4 text-[15px] leading-7 text-pretty text-foreground/80">
+            Este Código de conducta se aplica en todos los espacios de la comunidad y también cuando
+            una persona representa oficialmente a la comunidad en espacios públicos. Ejemplos de
+            representación de nuestra comunidad incluyen el uso de una dirección de correo
+            electrónico oficial, la publicación a través de una cuenta oficial en redes sociales o
+            la actuación como representante designado en un evento en línea o presencial.
+          </p>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">
+            Aplicación de normas
+          </h2>
+          <div className="mt-4 space-y-4 text-[15px] leading-7 text-pretty text-foreground/80">
+            <p>
+              Los casos de comportamiento abusivo, acoso o cualquier otra conducta inaceptable
+              pueden comunicarse a los líderes de la comunidad responsables de hacer cumplir las
+              normas a través de la dirección{' '}
+              <a
+                href="mailto:blang@anysphere.co"
+                className="text-foreground underline decoration-foreground/40 underline-offset-2 hover:decoration-foreground"
+              >
+                blang@anysphere.co
+              </a>
+              . Todas las quejas se revisarán e investigarán de manera rápida e imparcial.
+            </p>
+            <p>
+              Todos los líderes de la comunidad están obligados a respetar la privacidad y la
+              seguridad de la persona que notifique cualquier incidente.
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">
+            Directrices para la aplicación de normas
+          </h2>
+          <p className="mt-4 text-[15px] leading-7 text-pretty text-foreground/80">
+            Los líderes de la comunidad seguirán estas directrices de impacto en la comunidad para
+            determinar las consecuencias de cualquier acción que consideren una infracción de este
+            Código de Conducta:
+          </p>
+          <ol className="mt-6 list-decimal space-y-8 pl-5 text-[15px] leading-7 text-foreground/80">
+            {ENFORCEMENT_LEVELS.map((level) => (
+              <li key={level.title} className="text-pretty">
+                <h3 className="text-base font-semibold text-foreground">{level.title}</h3>
+                <p className="mt-2">
+                  <span className="font-semibold text-foreground">Impacto en la comunidad:</span>{' '}
+                  {level.impact}
+                </p>
+                <p className="mt-2">
+                  <span className="font-semibold text-foreground">Consecuencia:</span>{' '}
+                  {level.consequence}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </article>
+    </SiteFrame>
   );
 }
 
