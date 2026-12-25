@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 
 const PAPER: Record<ResolvedTheme, string> = { dark: '#0a0a0a', light: '#ffffff' };
 const subscribeNothing = () => () => {};
+/** White card: official color 01 is white, so the QR keeps the black-face mark. */
 const MARK_SRC = '/brand/grok-bot/bw/01.svg';
 
 export function TemplateCard({
