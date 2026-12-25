@@ -87,6 +87,32 @@ export const COMMUNITY_TEMPLATES: CommunityTemplate[] = [
     plugins: [],
     look: { shape: 'squircle', color: 'bleu', expression: 'neutre' },
   },
+  {
+    slug: 'samwise',
+    section: 'plantillas-grok-bot',
+    name: 'samwise',
+    author: 'Lauren Tan',
+    description:
+      "A codebase gardener. It notices weeds in incoming PRs, or in a codebase you ask it to run on, and turns every weed it pulls into a rule so it can't grow back.",
+    href: 'https://grok.com/product/bot/XVhPCRTLUKviN4Lr4-AlP',
+    skills: [],
+    routines: [],
+    plugins: [],
+    look: { shape: 'nuage', color: 'vert', expression: 'neutre' },
+  },
+  {
+    slug: 'social-media-poster',
+    section: 'plantillas-grok-bot',
+    name: 'Social Media Poster',
+    author: 'Fernando Diaz',
+    description:
+      'Asistente para planear, redactar y diseñar publicaciones multired (X, Instagram, LinkedIn), carruseles y flyers con activos vectoriales oficiales, estilo diferenciado por plataforma y borradores seguros antes de publicar.',
+    href: 'https://grok.com/product/bot/_gUE5JEKYsPOzN45Pm_vQ',
+    skills: [],
+    routines: [],
+    plugins: [],
+    look: { shape: 'capsule', color: 'encre', expression: 'neutre' },
+  },
 ];
 
 export function templatesForSection(section: ToolSectionSlug): CommunityTemplate[] {
