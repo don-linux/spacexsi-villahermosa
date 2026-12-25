@@ -111,7 +111,7 @@ export const COMMUNITY_TEMPLATES: CommunityTemplate[] = [
     skills: [],
     routines: [],
     plugins: [],
-    look: { shape: 'capsule', color: 'encre', expression: 'neutre' },
+    look: { shape: 'capsule', color: 'rose', expression: 'neutre' },
   },
 ];
 
