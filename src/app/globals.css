@@ -58,13 +58,27 @@ html:has([data-intro='pending']) {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+/*
+ * The dark lives on its own layer and fades with opacity. Transitioning `background-color` on the
+ * overlay made Chrome present one opaque frame as the fade ended, which blacked out the page.
+ */
+.intro-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--background);
-  transition: background-color 700ms ease;
+  transition: opacity 700ms ease;
 }
 
 .intro-screen-exit {
-  background-color: transparent;
   pointer-events: none;
+}
+
+.intro-screen-exit::before {
+  opacity: 0;
 }
 
 .spacexsi-stage {
