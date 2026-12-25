@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
+import { BotWaveBackground } from '@/features/tools/bot-wave-background';
 import { getToolSection } from '@/features/tools/sections';
 import { TemplateBrowser } from '@/features/tools/template-browser';
 import { templatesForSection } from '@/features/tools/templates';
@@ -19,12 +20,14 @@ export default function GrokBotTemplatesPage() {
   if (!section) notFound();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-12 md:px-6 md:py-16">
-      <TemplateBrowser
-        title={section.title}
-        description={section.description}
-        templates={templates}
-      />
-    </div>
+    <BotWaveBackground>
+      <div className="mx-auto w-full max-w-6xl px-5 py-12 md:px-6 md:py-16">
+        <TemplateBrowser
+          title={section.title}
+          description={section.description}
+          templates={templates}
+        />
+      </div>
+    </BotWaveBackground>
   );
 }

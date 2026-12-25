@@ -45,7 +45,7 @@ function ListCard({
   mounted: boolean;
 }) {
   return (
-    <article className="flex flex-col gap-4 rounded-2xl border border-foreground/[0.08] p-3 sm:flex-row sm:items-center">
+    <article className="flex flex-col gap-4 rounded-2xl border border-foreground/[0.08] bg-background/88 p-3 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 items-center gap-4">
         <BotFace template={template} theme={theme} mounted={mounted} />
         <div className="min-w-0">
@@ -101,7 +101,7 @@ function FlipCard({
       <div className="template-flip-inner" data-turned={flipped ? 'true' : 'false'}>
         <div
           className={cn(
-            'template-flip-face template-flip-front flex h-full flex-col rounded-3xl border border-foreground/[0.08] p-5 md:p-6',
+            'template-flip-face template-flip-front flex h-full flex-col rounded-3xl border border-foreground/[0.08] bg-background/88 p-5 md:p-6',
             flipped && 'pointer-events-none',
           )}
           inert={flipped}
