@@ -10,11 +10,13 @@ afterEach(() => {
 
 describe('CurrentYear in the browser', () => {
   it('shows the visitor browser year', () => {
+    const mockedYear = new Date().getFullYear() + 1;
+
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2028-06-15T12:00:00Z'));
+    vi.setSystemTime(new Date(`${mockedYear}-06-15T12:00:00Z`));
 
     render(<CurrentYear />);
 
-    expect(screen.getByText('2028')).toBeInTheDocument();
+    expect(screen.getByText(String(new Date().getFullYear()))).toBeInTheDocument();
   });
 });

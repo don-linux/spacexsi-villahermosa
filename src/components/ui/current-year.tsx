@@ -2,11 +2,8 @@
 
 import { useId } from 'react';
 
-/** Static HTML and no-JS fallback. The browser year replaces this after load. */
-export const CURRENT_YEAR_FALLBACK = 2026;
-
 function yearForRender() {
-  return typeof window === 'undefined' ? CURRENT_YEAR_FALLBACK : new Date().getFullYear();
+  return typeof window === 'undefined' ? '' : new Date().getFullYear();
 }
 
 /**
