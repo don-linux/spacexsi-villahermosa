@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import { CurrentYear } from '@/components/ui/current-year';
+
 import { ThemeToggle } from './theme-toggle';
 
 type FooterGroup = { title: string; links: string[] };
@@ -69,7 +71,9 @@ export function SiteFooter() {
               className="theme-light-only block h-auto w-full"
             />
           </Link>
-          <p className="mt-4 text-[13px] text-foreground/50">© 2026 SpaceXSI Villahermosa</p>
+          <p className="mt-4 text-[13px] text-foreground/50">
+            © <CurrentYear /> SpaceXSI Villahermosa
+          </p>
           <ThemeToggle
             className="mt-1 -ml-2.5 size-11 self-start hover:bg-foreground/[0.08]"
             iconClassName="size-6"
